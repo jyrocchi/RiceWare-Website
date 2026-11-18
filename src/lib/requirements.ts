@@ -9,6 +9,7 @@ export const requirementsSchema = z.object({
   objective: text().min(15, "Describe tu objetivo con al menos 15 caracteres."),
   features: z.array(z.enum(featureOptions)).max(8),
   otherFeatures: text(1000),
+  activeUsers: z.string().trim().regex(/^\d{0,12}$/, "Ingresa un número entero no negativo de hasta 12 dígitos.").default(""),
   references: text(1200).refine((value) => !value || value.split(/\s+/).every((item) => {
     try { return ["https:", "http:"].includes(new URL(item).protocol); } catch { return false; }
   }), "Usa direcciones completas con https://, una por línea."),
@@ -22,12 +23,12 @@ export const requirementsSchema = z.object({
 
 export type Requirements = z.infer<typeof requirementsSchema>;
 export const emptyRequirements: Requirements = {
-  projectType: "" as Requirements["projectType"], industry: "", objective: "", features: [], otherFeatures: "", references: "",
+  projectType: "" as Requirements["projectType"], industry: "", objective: "", features: [], otherFeatures: "", activeUsers: "", references: "",
   name: "", email: "", company: "", phone: "", consent: false, website: "",
 };
 export const stepFields: (keyof Requirements)[][] = [
   ["projectType", "industry", "objective"],
-  ["features", "otherFeatures", "references"],
+  ["features", "otherFeatures", "activeUsers", "references"],
   ["name", "email", "company", "phone", "consent", "website"],
 ];
 
@@ -43,7 +44,8 @@ export function validateStep(data: Requirements, step: number) {
 
 export function formatSummary(data: Omit<Requirements, "website">) {
   return ["RiceWare.AI — Resumen de requisitos", "", "01 / Proyecto", `Tipo: ${data.projectType}`, `Rubro: ${data.industry}`, `Objetivo: ${data.objective}`,
-    "", "02 / Funcionalidades", `Necesidades: ${data.features.join(", ") || "Por definir"}`, `Otras: ${data.otherFeatures || "No indicadas"}`, `Referencias: ${data.references || "No indicadas"}`,
+    "", "02 / Funcionalidades", `Necesidades: ${data.features.join(", ") || "Por definir"}`, `Otras: ${data.otherFeatures || "No indicadas"}`,
+    ...(data.activeUsers.trim() ? [`Usuarios activos en la empresa: ${data.activeUsers.trim()}`] : []), `Referencias: ${data.references || "No indicadas"}`,
     "", "03 / Contacto", `Nombre: ${data.name}`, `Correo: ${data.email}`, `Empresa: ${data.company || "No indicada"}`, `Teléfono: ${data.phone || "No indicado"}`,
     "", "Este documento reúne tus respuestas; no constituye una cotización.",
   ].join("\n");

@@ -149,12 +149,26 @@ test("asistente: validación, persistencia, resumen editable y descarga sin env�
   await page.getByRole("button", { name: "Continuar", exact: true }).click();
   await expect(page.getByLabel("Pagos en línea", { exact: true })).toHaveCount(0);
   await page.getByLabel("Reservas", { exact: true }).check();
+  const activeUsers = page.getByLabel(/cuántos usuarios activos/);
+  await expect(activeUsers).not.toHaveAttribute("required", "");
+  await activeUsers.fill("-5");
   await page.getByLabel("Sitios que te sirven de referencia").fill("no-es-url");
   await page.getByRole("button", { name: "Continuar", exact: true }).click();
+  await expect(activeUsers).toBeFocused();
+  await expect(activeUsers).toHaveAttribute("aria-invalid", "true");
   await expect(page.getByText("Usa direcciones completas")).toBeVisible();
+  await activeUsers.fill("25");
   await page.getByLabel("Sitios que te sirven de referencia").fill("https://example.com");
   await page.reload();
   await expect(page.getByLabel("Reservas", { exact: true })).toBeChecked();
+  await expect(activeUsers).toHaveValue("25");
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await activeUsers.scrollIntoViewIfNeeded();
+    await expect(activeUsers).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+    await page.screenshot({ path: `.impeccable/review/contact-functions-${width}.png` });
+  }
   await expect(page.getByLabel("Sitios que te sirven de referencia")).toHaveValue("https://example.com");
   await page.getByRole("button", { name: "Continuar", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Tu contacto" })).toBeVisible();
@@ -166,6 +180,8 @@ test("asistente: validación, persistencia, resumen editable y descarga sin env�
   await page.getByLabel("Acepto el tratamiento").check();
   await page.getByRole("button", { name: "Revisar resumen" }).click();
   await expect(page.getByRole("heading", { name: "Tu proyecto, en resumen." })).toBeVisible();
+  await expect(page.getByText("Usuarios activos en la empresa", { exact: true })).toBeVisible();
+  await expect(page.getByText("25", { exact: true })).toBeVisible();
   await expect(page.getByText("Integración de envío pendiente", { exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Enviar solicitud", exact: true })).toHaveCount(0);
   await page.getByRole("button", { name: "Editar tu proyecto" }).click();
