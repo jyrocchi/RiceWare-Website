@@ -86,7 +86,7 @@ Cada registro guarda el origen y los requisitos:
     "objective": "Objetivo descrito por el visitante",
     "features": ["Reservas"],
     "otherFeatures": "",
-    "references": "https://example.com",
+    "activeUsers": "25",
     "name": "Nombre del visitante",
     "email": "persona@example.com",
     "company": "",

@@ -10,9 +10,6 @@ export const requirementsSchema = z.object({
   features: z.array(z.enum(featureOptions)).max(8),
   otherFeatures: text(1000),
   activeUsers: z.string().trim().regex(/^\d{0,12}$/, "Ingresa un número entero no negativo de hasta 12 dígitos.").default(""),
-  references: text(1200).refine((value) => !value || value.split(/\s+/).every((item) => {
-    try { return ["https:", "http:"].includes(new URL(item).protocol); } catch { return false; }
-  }), "Usa direcciones completas con https://, una por línea."),
   name: text(120).min(2, "Escribe tu nombre."),
   email: text(254).email("Escribe un correo válido, por ejemplo nombre@empresa.com."),
   company: text(160),
@@ -23,12 +20,12 @@ export const requirementsSchema = z.object({
 
 export type Requirements = z.infer<typeof requirementsSchema>;
 export const emptyRequirements: Requirements = {
-  projectType: "" as Requirements["projectType"], industry: "", objective: "", features: [], otherFeatures: "", activeUsers: "", references: "",
+  projectType: "" as Requirements["projectType"], industry: "", objective: "", features: [], otherFeatures: "", activeUsers: "",
   name: "", email: "", company: "", phone: "", consent: false, website: "",
 };
 export const stepFields: (keyof Requirements)[][] = [
   ["projectType", "industry", "objective"],
-  ["features", "otherFeatures", "activeUsers", "references"],
+  ["features", "otherFeatures", "activeUsers"],
   ["name", "email", "company", "phone", "consent", "website"],
 ];
 
@@ -45,7 +42,7 @@ export function validateStep(data: Requirements, step: number) {
 export function formatSummary(data: Omit<Requirements, "website">) {
   return ["RiceWare.AI — Resumen de requisitos", "", "01 / Proyecto", `Tipo: ${data.projectType}`, `Rubro: ${data.industry}`, `Objetivo: ${data.objective}`,
     "", "02 / Funcionalidades", `Necesidades: ${data.features.join(", ") || "Por definir"}`, `Otras: ${data.otherFeatures || "No indicadas"}`,
-    ...(data.activeUsers.trim() ? [`Usuarios activos en la empresa: ${data.activeUsers.trim()}`] : []), `Referencias: ${data.references || "No indicadas"}`,
+    ...(data.activeUsers.trim() ? [`Usuarios activos en la empresa: ${data.activeUsers.trim()}`] : []),
     "", "03 / Contacto", `Nombre: ${data.name}`, `Correo: ${data.email}`, `Empresa: ${data.company || "No indicada"}`, `Teléfono: ${data.phone || "No indicado"}`,
     "", "Este documento reúne tus respuestas; no constituye una cotización.",
   ].join("\n");

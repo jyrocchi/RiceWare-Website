@@ -152,13 +152,10 @@ test("asistente: validación, persistencia, resumen editable y descarga sin env�
   const activeUsers = page.getByLabel(/cuántos usuarios activos/);
   await expect(activeUsers).not.toHaveAttribute("required", "");
   await activeUsers.fill("-5");
-  await page.getByLabel("Sitios que te sirven de referencia").fill("no-es-url");
   await page.getByRole("button", { name: "Continuar", exact: true }).click();
   await expect(activeUsers).toBeFocused();
   await expect(activeUsers).toHaveAttribute("aria-invalid", "true");
-  await expect(page.getByText("Usa direcciones completas")).toBeVisible();
   await activeUsers.fill("25");
-  await page.getByLabel("Sitios que te sirven de referencia").fill("https://example.com");
   await page.reload();
   await expect(page.getByLabel("Reservas", { exact: true })).toBeChecked();
   await expect(activeUsers).toHaveValue("25");
@@ -169,7 +166,6 @@ test("asistente: validación, persistencia, resumen editable y descarga sin env�
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
     await page.screenshot({ path: `.impeccable/review/contact-functions-${width}.png` });
   }
-  await expect(page.getByLabel("Sitios que te sirven de referencia")).toHaveValue("https://example.com");
   await page.getByRole("button", { name: "Continuar", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Tu contacto" })).toBeVisible();
   await page.getByRole("button", { name: "Revisar resumen" }).click();
@@ -222,7 +218,7 @@ test("API: validación de servidor, origen, antispam y configuración pendiente"
   expect(invalid.status()).toBe(422);
   const crossOrigin = await request.post("/api/leads", { data: {}, headers: { Origin: "https://another.example" } });
   expect(crossOrigin.status()).toBe(403);
-  const valid = { projectType: "Aplicación web", industry: "Educación", objective: "Organizar las reservas de las clases.", features: ["Reservas"], otherFeatures: "", references: "", name: "Persona de prueba", email: "prueba@example.com", company: "", phone: "", consent: true, website: "" };
+  const valid = { projectType: "Aplicación web", industry: "Educación", objective: "Organizar las reservas de las clases.", features: ["Reservas"], otherFeatures: "", name: "Persona de prueba", email: "prueba@example.com", company: "", phone: "", consent: true, website: "" };
   const unavailable = await request.post("/api/leads", { data: valid });
   expect(unavailable.status()).toBe(503);
   const spam = await request.post("/api/leads", { data: { ...valid, website: "bot" } });
