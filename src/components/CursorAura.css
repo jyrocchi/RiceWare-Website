@@ -1,0 +1,60 @@
+.rw-cursor-aura {
+  --rw-aura-ring-size: 56px;
+  --rw-aura-halo-size: 224px;
+  --rw-aura-trail-size: 136px;
+  --rw-aura-halo-blur: 12px;
+  --rw-aura-trail-blur: 20px;
+  --rw-aura-ring-opacity: .52;
+  --rw-aura-halo-opacity: .52;
+  --rw-aura-trail-opacity: .44;
+  --rw-aura-hover-opacity: .85;
+  --rw-aura-hover-scale: 1.16;
+  --rw-aura-transition: 200ms;
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--site-header-layer, 20) + 1);
+  overflow: clip;
+  opacity: 0;
+  color: var(--rw-motion-red);
+  transition: opacity var(--rw-aura-transition) ease, color var(--rw-aura-transition) ease;
+}
+
+.rw-cursor-aura, .rw-cursor-aura * { pointer-events: none; }
+.rw-cursor-aura[data-visible] { opacity: 1; }
+.rw-cursor-aura[data-inverted] { color: var(--rw-motion-white); }
+.rw-cursor-aura > div { position: absolute; top: 0; left: 0; }
+.rw-cursor-aura i { display: block; border-radius: 50%; }
+
+.rw-cursor-aura__ring i {
+  width: var(--rw-aura-ring-size);
+  height: var(--rw-aura-ring-size);
+  border: 1px solid color-mix(in srgb, currentColor 72%, transparent);
+  box-shadow: 0 0 12px color-mix(in srgb, currentColor 30%, transparent);
+  opacity: var(--rw-aura-ring-opacity);
+  transition: transform var(--rw-aura-transition) var(--ease-out, ease), opacity var(--rw-aura-transition) ease;
+}
+
+.rw-cursor-aura__halo i {
+  width: var(--rw-aura-halo-size);
+  height: var(--rw-aura-halo-size);
+  background: radial-gradient(circle, color-mix(in srgb, currentColor 24%, transparent), color-mix(in srgb, currentColor 8%, transparent) 30%, transparent 68%);
+  filter: blur(var(--rw-aura-halo-blur));
+  opacity: var(--rw-aura-halo-opacity);
+  transition: opacity var(--rw-aura-transition) ease;
+}
+
+.rw-cursor-aura__trail i {
+  width: var(--rw-aura-trail-size);
+  height: var(--rw-aura-trail-size);
+  background: radial-gradient(circle, color-mix(in srgb, currentColor 18%, transparent), transparent 68%);
+  filter: blur(var(--rw-aura-trail-blur));
+  opacity: var(--rw-aura-trail-opacity);
+}
+
+.rw-cursor-aura[data-interactive] .rw-cursor-aura__ring i { transform: scale(var(--rw-aura-hover-scale)); }
+.rw-cursor-aura[data-interactive] :is(.rw-cursor-aura__ring, .rw-cursor-aura__halo) i { opacity: var(--rw-aura-hover-opacity); }
+body:has(> [data-aha-transition], dialog[open], [role="dialog"][aria-modal="true"]) > .rw-cursor-aura { opacity: 0; }
+
+@media (any-hover: none), (any-pointer: coarse) and (not (any-pointer: fine)), (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .rw-cursor-aura { display: none; }
+}

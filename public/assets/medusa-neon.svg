@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="610" viewBox="0 0 420 610" fill="none" role="img" aria-labelledby="t d">
+<title id="t">Medusa bioluminiscente escarlata</title><desc id="d">Ilustración decorativa de una medusa pequeña de color rojo sobre fondo transparente.</desc>
+<defs>
+ <linearGradient id="bell" x1="110" y1="110" x2="315" y2="275" gradientUnits="userSpaceOnUse"><stop stop-color="#FE3A34"/><stop offset=".3" stop-color="#E30A27"/><stop offset=".68" stop-color="#980314"/><stop offset="1" stop-color="#1A0008"/></linearGradient>
+ <radialGradient id="shine" cx="0" cy="0" r="1" gradientTransform="matrix(95 90 -108 114 197 136)" gradientUnits="userSpaceOnUse"><stop stop-color="#FFB7A1" stop-opacity=".92"/><stop offset=".24" stop-color="#FF5060" stop-opacity=".75"/><stop offset="1" stop-color="#F80036" stop-opacity="0"/></radialGradient>
+ <radialGradient id="halo"><stop stop-color="#F81430" stop-opacity=".42"/><stop offset=".48" stop-color="#B50921" stop-opacity=".12"/><stop offset="1" stop-color="#6C071D" stop-opacity="0"/></radialGradient>
+ <linearGradient id="strand" x1="200" y1="206" x2="182" y2="570" gradientUnits="userSpaceOnUse"><stop stop-color="#FFB0A1"/><stop offset=".22" stop-color="#FF2444"/><stop offset=".75" stop-color="#C8092B" stop-opacity=".75"/><stop offset="1" stop-color="#940A27" stop-opacity="0"/></linearGradient>
+ <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="10"/></filter>
+ <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.3"/></filter>
+</defs>
+<ellipse cx="213" cy="263" rx="157" ry="210" fill="url(#halo)"/>
+<g stroke="url(#strand)" stroke-linecap="round" fill="none" opacity=".8" filter="url(#glow)" stroke-width="5">
+ <path d="M148 223C117 299 209 344 149 451S117 538 139 595"/><path d="M175 230C162 320 98 392 140 471S115 555 97 599"/><path d="M197 235C240 326 150 414 200 496S246 553 191 595"/><path d="M234 231C269 308 196 371 266 464S239 553 266 600"/><path d="M265 229C332 300 253 380 301 444S325 544 306 600"/>
+</g>
+<g stroke="url(#strand)" stroke-linecap="round" fill="none">
+ <path stroke-width="2.3" d="M142 220C122 265 169 308 147 351S116 421 144 465S132 528 146 579"/>
+ <path stroke-width="1.7" d="M160 229C156 314 109 365 126 427S150 481 116 551"/>
+ <path stroke-width="2.1" d="M183 230C216 307 152 371 169 427S190 512 158 583"/>
+ <path stroke-width="1.3" d="M198 230C194 291 220 343 207 393S227 492 222 554"/>
+ <path stroke-width="2" d="M215 229C257 297 210 367 242 421S257 511 232 593"/>
+ <path stroke-width="1.6" d="M232 228C240 292 263 341 252 398S298 501 289 568"/>
+ <path stroke-width="2.3" d="M256 225C299 278 263 336 295 388S285 485 315 556"/>
+ <path stroke-width="1.2" d="M274 219C318 273 299 331 325 381S328 477 353 548"/>
+ <path stroke-width="1.4" d="M172 231C173 283 119 331 93 386S108 486 74 534"/>
+</g>
+<path d="M92 208C98 128 138 88 205 87C285 86 324 136 329 210C270 243 146 241 92 208Z" fill="url(#bell)" stroke="#FF424A" stroke-width="2"/>
+<path d="M92 208C98 128 138 88 205 87C285 86 324 136 329 210C270 243 146 241 92 208Z" stroke="#FF1A35" stroke-width="9" opacity=".75" filter="url(#glow)"/>
+<path d="M104 205C129 190 151 198 175 206C194 214 219 216 243 204C269 190 298 198 320 210" stroke="#FF9282" stroke-width="4" opacity=".8" filter="url(#soft)"/>
+<path d="M104 205C129 190 151 198 175 206C194 214 219 216 243 204C269 190 298 198 320 210" stroke="#FF564F" stroke-width="1.5" opacity=".95"/>
+<path d="M116 175C137 122 169 111 207 107C251 101 285 125 307 168" stroke="#FFB1A3" stroke-width="4" opacity=".55" filter="url(#soft)"/>
+<path d="M115 178C139 127 173 106 217 106" stroke="#FFD0C0" stroke-width="1.5" opacity=".9"/>
+<path d="M92 208C116 152 157 110 205 94C269 89 308 152 329 210" fill="url(#shine)" opacity=".65"/>
+<g fill="#FF2847"><circle cx="67" cy="110" r="2" opacity=".8"/><circle cx="346" cy="140" r="1.7"/><circle cx="53" cy="340" r="1.5"/><circle cx="332" cy="343" r="2.1"/><circle cx="360" cy="401" r="1.1"/><circle cx="88" cy="493" r="1.4"/></g>
+</svg>

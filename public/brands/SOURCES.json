@@ -1,0 +1,436 @@
+[
+  {
+    "id": "html5",
+    "name": "HTML5",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg",
+    "sha256": "34826e5b3315daadf4fa15f723a3c1d5ba4a89277bfd94e22ac4d7d3d54338c5"
+  },
+  {
+    "id": "css3",
+    "name": "CSS3",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg",
+    "sha256": "36b7d94b657d571d3f94042acbf6a4c86a5301a222f83f4b4583ad2acf6e297d"
+  },
+  {
+    "id": "javascript",
+    "name": "JavaScript",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg",
+    "sha256": "0656ff65fc8eeacda5c78d7f9ffe91ec1eb919db64f56e0b7dcd460af4bbd36c"
+  },
+  {
+    "id": "typescript",
+    "name": "TypeScript",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg",
+    "sha256": "c9191199f4049920c2fc19035b8a6664f37f4689fcd9e8434e786097e78863f0"
+  },
+  {
+    "id": "react",
+    "name": "React",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg",
+    "sha256": "5825b649c8c04dec13ecf01d0182401bd0ec71789d2fa06224866d882cd1515f"
+  },
+  {
+    "id": "nextjs",
+    "name": "Next.js",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/nextjs/nextjs-original.svg",
+    "sha256": "d9435c4ede7133b376c0173a80226bb3856729366707cd96e9a66e39448d0288"
+  },
+  {
+    "id": "vite",
+    "name": "Vite",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/vitejs/vitejs-original.svg",
+    "sha256": "f84e50febcb3a2a81399c9a1ae76d96dc235428202f91610b6f36bfb5b62051a"
+  },
+  {
+    "id": "tailwindcss",
+    "name": "Tailwind CSS",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/tailwindcss/tailwindcss-original.svg",
+    "sha256": "f8cec54589553807eb603bcaf4e056aa090196211698b056542e3cc62a2f3448"
+  },
+  {
+    "id": "nodejs",
+    "name": "Node.js",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg",
+    "sha256": "3218687c5ea24a4d4c0a33dc5c287da38c33a72dcfe9382469d7ce4e0bf661fb"
+  },
+  {
+    "id": "npm",
+    "name": "npm",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/npm/npm-original-wordmark.svg",
+    "sha256": "9013d7e4c96cb5ef404ec839e4cd1802b4e91dc92280dc20809e56ed5097a932"
+  },
+  {
+    "id": "supabase",
+    "name": "Supabase",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/supabase/supabase-original.svg",
+    "sha256": "bb8d502577de5e864437542bc2655b5d4d4782589386fc4583d912f46ac73181"
+  },
+  {
+    "id": "postgresql",
+    "name": "PostgreSQL / SQL",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original.svg",
+    "sha256": "f220a436258ed014c512ba4f9c0de6b9e5c2c4b55331a0a29f8c7a1a12c36443"
+  },
+  {
+    "id": "pglite",
+    "name": "PGlite",
+    "type": "typographic-name",
+    "source": null,
+    "sha256": "bcb8a303516ec9a504b67767b401007ceff3cfabdfcf246705cf3dfab25c1e19"
+  },
+  {
+    "id": "indexeddb",
+    "name": "IndexedDB",
+    "type": "typographic-name",
+    "source": null,
+    "sha256": "d45bddb75191abda9ccf7c25eb6007aa5b67bc8f7c232b8ee2d6f014502fa74a"
+  },
+  {
+    "id": "pwa",
+    "name": "PWA",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/pwa.svg",
+    "sha256": "636a84762f6167e87cc89e971d77f2452ad478da9ee5f71671528e9e1caa18b6"
+  },
+  {
+    "id": "cloudflare",
+    "name": "Cloudflare Pages",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/cloudflare/cloudflare-original.svg",
+    "sha256": "6bb87edf9d3759ab11efb064a4cbe25271d4761539aa4928e68bcaf795839c63"
+  },
+  {
+    "id": "zod",
+    "name": "Zod",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/zod.svg",
+    "sha256": "3bc22f2f73c8408b1f89549900b77da2142abc608d419696ce0f22cfbe4ab9a0"
+  },
+  {
+    "id": "radixui",
+    "name": "Radix UI",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/radixui.svg",
+    "sha256": "be4515b38f2e18c96f394574249a79fc62bb5c43a6f0b98fb00ca79325140072"
+  },
+  {
+    "id": "shadcnui",
+    "name": "shadcn/ui",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/shadcnui.svg",
+    "sha256": "97694e80136ccbbb8b3d08b697fb8e9a00fc0f238d0b7373d95c973f2b3b1232"
+  },
+  {
+    "id": "heroui",
+    "name": "HeroUI",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/heroui.svg",
+    "sha256": "c2cbaa44026d3b092767528036a18eee92a1ac5f5c0b423cf1c21da195a7d74f"
+  },
+  {
+    "id": "lucide",
+    "name": "Lucide",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/lucide.svg",
+    "sha256": "cbb75c2675543aaad24698c13c145809e2355afbd10a34c9bbb43b73dddcb46b"
+  },
+  {
+    "id": "sonner",
+    "name": "Sonner",
+    "type": "typographic-name",
+    "source": null,
+    "sha256": "47fb04109a91007b50ccec8e13c17dda48bb99db13fb5172c4eaa2f1e9ee53b1"
+  },
+  {
+    "id": "cva",
+    "name": "Class Variance Authority",
+    "type": "typographic-name",
+    "source": null,
+    "sha256": "5bf768b43511a6eae279ec740b281c44978353e64ce33f939d7e2606c579a262"
+  },
+  {
+    "id": "clsx",
+    "name": "clsx",
+    "type": "typographic-name",
+    "source": null,
+    "sha256": "2f8e6e3b6cc09199824f6a1c80e98308f34892668f8cca1ab10e5b196d1b252f"
+  },
+  {
+    "id": "tailwindmerge",
+    "name": "Tailwind Merge",
+    "type": "typographic-name",
+    "source": null,
+    "sha256": "eebdd243ddc8b7bdb2493db441af99059efea1f121dc3f6d4f5b38981bdf3b62"
+  },
+  {
+    "id": "tailwindanimate",
+    "name": "Tailwind CSS Animate",
+    "type": "typographic-name",
+    "source": null,
+    "sha256": "ceb9b5125ce22f0a169b630911317efc39243459c48cbd55f524ec30e07a1d45"
+  },
+  {
+    "id": "idbkeyval",
+    "name": "idb-keyval",
+    "type": "typographic-name",
+    "source": null,
+    "sha256": "c5a6163cad148332b4d84414184e2450ad760598bc0c1ad3365de261ff27caaa"
+  },
+  {
+    "id": "fflate",
+    "name": "fflate",
+    "type": "typographic-name",
+    "source": null,
+    "sha256": "d64282f2f5a71ee44ed0ae9a43ef9ce8aac26dc28bfa70a1d4322e9fa5221675"
+  },
+  {
+    "id": "sharp",
+    "name": "Sharp",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/sharp.svg",
+    "sha256": "6142b79f6257fd6e882ccf8ef9ae2439014e26fb602d59051ecc2aaf72eed36c"
+  },
+  {
+    "id": "inter",
+    "name": "Inter",
+    "type": "typographic-name",
+    "source": null,
+    "sha256": "f27739dcc39f9a4e617e9ba99d878c363d886ce72b876abcc031e2d522f566c7"
+  },
+  {
+    "id": "postcss",
+    "name": "PostCSS",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/postcss/postcss-original.svg",
+    "sha256": "b70c710419a8c96d591dc438be6c750b8912d663ff95fb5ecf21d528ce22c187"
+  },
+  {
+    "id": "autoprefixer",
+    "name": "Autoprefixer",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/autoprefixer.svg",
+    "sha256": "14d12475424908d3068683ffaf950f3e97f8c181b57390cf40d6648ef8a81bc4"
+  },
+  {
+    "id": "csharp",
+    "name": "C#",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/csharp/csharp-original.svg",
+    "sha256": "7093478d0888e22a224b6fa832da6c9ffd14c433de8bd14aab0c1cb50925f3ee"
+  },
+  {
+    "id": "dotnet",
+    "name": ".NET 8",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/dotnetcore/dotnetcore-original.svg",
+    "sha256": "b1b71d747aaf277a00efeab3f5f5844578fc4a42bb605f60c3b0510256009ca4"
+  },
+  {
+    "id": "winforms",
+    "name": "Windows Forms",
+    "type": "typographic-name",
+    "source": null,
+    "sha256": "114fb84b666d40448df1ec34b020db389da006e9e8342877070a0c454f038828"
+  },
+  {
+    "id": "c",
+    "name": "C",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg",
+    "sha256": "8cce48da91084256f15653e02bfd7046ccb34489d030cb1aa34dee766daad6b7"
+  },
+  {
+    "id": "cplusplus",
+    "name": "C++",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg",
+    "sha256": "7ff8253551235e3a6b002a7c2bd6e3190d85113a64fcb40f2254473caeb025d4"
+  },
+  {
+    "id": "kotlin",
+    "name": "Kotlin",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/kotlin/kotlin-original.svg",
+    "sha256": "5053c2e1288582d1ac2cfc1e807eabb7f6059b1aa2f7d04e5cf00063682a2cbe"
+  },
+  {
+    "id": "android",
+    "name": "Android",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/android/android-original.svg",
+    "sha256": "d6c8aa6c2b94c90ff02c1b7e89f9cf863d54db59b459b8b287c19bfb8e664c41"
+  },
+  {
+    "id": "androidx",
+    "name": "AndroidX",
+    "type": "typographic-name",
+    "source": null,
+    "sha256": "fd1fa024022517fb2d16cc51f3822c5f764a15de9c2582090694d3b15e8becba"
+  },
+  {
+    "id": "camerax",
+    "name": "CameraX",
+    "type": "typographic-name",
+    "source": null,
+    "sha256": "f2f0f573516e28120cbcb35b17553c45db0fac4de57e6571efd45a19a133f383"
+  },
+  {
+    "id": "coroutines",
+    "name": "Kotlin Coroutines",
+    "type": "typographic-name",
+    "source": null,
+    "sha256": "823184054f8e02f745b56262ea49239db7a102ae0c6747df08cff464b6b35adf"
+  },
+  {
+    "id": "materialdesign",
+    "name": "Material Design",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/materialdesign.svg",
+    "sha256": "fadfcf418c8e3384985de226d82f6b05defad2d6b6f30dfcbfc199ee3a527855"
+  },
+  {
+    "id": "java",
+    "name": "Java / JVM 17",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg",
+    "sha256": "7582e518a9c02425f97155e5a3bd39d1a3a7d421b78caf9c8df7443dad3edc5d"
+  },
+  {
+    "id": "groovy",
+    "name": "Groovy",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/groovy/groovy-original.svg",
+    "sha256": "df1a25f5531b99cd95c0c5ae47f0880fb886f7ab3a7ea6aa9828f632e9dee9b0"
+  },
+  {
+    "id": "gradle",
+    "name": "Gradle",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/gradle/gradle-original.svg",
+    "sha256": "2caf72625f88b8062f38ee4bed0193f5fe910b6ec73951e239584d55c1bde55a"
+  },
+  {
+    "id": "electron",
+    "name": "Electron",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/electron/electron-original.svg",
+    "sha256": "b5cae00151e368734a36f261dc9a497a93bacad07cf609d75321ccd7e186a50a"
+  },
+  {
+    "id": "electronbuilder",
+    "name": "electron-builder",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/electronbuilder.svg",
+    "sha256": "004649be76947af8c5aae4a0aada2588aa23577f0f1bb081ced5bdca5ed57a26"
+  },
+  {
+    "id": "ffmpeg",
+    "name": "FFmpeg",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/ffmpeg.svg",
+    "sha256": "87f20e37b9815a6bba670225080831c674dfca1bde9d8dcce0a586f01ad9f992"
+  },
+  {
+    "id": "koffi",
+    "name": "Koffi",
+    "type": "typographic-name",
+    "source": null,
+    "sha256": "1e10f7e81c335cb93e7ef0ee5e1574607b7ea489698a7fd8a0d175dd67855d72"
+  },
+  {
+    "id": "jpegjs",
+    "name": "jpeg-js",
+    "type": "typographic-name",
+    "source": null,
+    "sha256": "e5776332a95caf1a7add7ea2cf6b71d2e93b055c77e89a980411b61bbdad7a0b"
+  },
+  {
+    "id": "ndi",
+    "name": "NDI (opcional)",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/ndi.svg",
+    "sha256": "04fcc09c65181f384614013e37f81736cceb1fb3fe2a4e42aaa558fe06f919dd"
+  },
+  {
+    "id": "directshow",
+    "name": "DirectShow",
+    "type": "typographic-name",
+    "source": null,
+    "sha256": "767d13c6ec3e545612e9f55af7e2bf3b02b243ba740f31aad4f8890046a8223d"
+  },
+  {
+    "id": "naudio",
+    "name": "NAudio",
+    "type": "typographic-name",
+    "source": null,
+    "sha256": "d4530fc4a14932e37b69c071e5492d4aaaacdf68c7648fce551952aeade37eee"
+  },
+  {
+    "id": "concentus",
+    "name": "Opus / Concentus",
+    "type": "typographic-name",
+    "source": null,
+    "sha256": "35fbd1c9d2ee48b8b5852cb47c8afce5c935aed7b1e62e10a023962a338de096"
+  },
+  {
+    "id": "python",
+    "name": "Python",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg",
+    "sha256": "71493b4a732f0532b3a03a7a95da3ee11a65766367c8303b901ffbe7bf91a3a2"
+  },
+  {
+    "id": "pillow",
+    "name": "Pillow",
+    "type": "typographic-name",
+    "source": null,
+    "sha256": "c6bc613ba8dc8077ef2ed48414aea4bdd95671d3d79ccd3a49dab65360c58419"
+  },
+  {
+    "id": "git",
+    "name": "Git",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg",
+    "sha256": "717a57ea97bf7e86de721dab3e68afac66332a10676d5c9abce4ae6a5a9c9983"
+  },
+  {
+    "id": "playwright",
+    "name": "Playwright",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/playwright/playwright-original.svg",
+    "sha256": "c829ee41780a2c9748b9aeeeec530dc9ceeade68687e252ff7f044c16a8c384b"
+  },
+  {
+    "id": "axecore",
+    "name": "Axe-core",
+    "type": "typographic-name",
+    "source": null,
+    "sha256": "16c7e89334d5d01ced180956aa7a746c09520878d5eed14ca713dcfda9b82cde"
+  },
+  {
+    "id": "eslint",
+    "name": "ESLint",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/eslint/eslint-original.svg",
+    "sha256": "1f741970d43244e73c581907c6ea96347bceb1732e9f77ed14c51ef1fcdf407d"
+  },
+  {
+    "id": "junit",
+    "name": "JUnit",
+    "type": "sourced-icon",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/junit/junit-original.svg",
+    "sha256": "547001df5fceec5b31bd15c9c9909abcfd42fe9daef9c2dc38d12beb8310a44a"
+  }
+]

@@ -1,0 +1,17 @@
+node_modules/
+.next/
+.open-next/
+.wrangler/
+.dev.vars*
+out/
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+playwright-report/
+test-results/
+.impeccable/review/
+.taste-skill/chrome*/
+.serena/cache/
+
+.vercel

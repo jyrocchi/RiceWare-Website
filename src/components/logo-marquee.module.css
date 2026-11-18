@@ -1,0 +1,108 @@
+.section {
+  --logo-gap: clamp(44px, 6vw, 96px);
+  --logo-width: 220px;
+  width: 100%;
+  padding-block: 80px 12px;
+  background: radial-gradient(ellipse at 50% 60%, #370a0e20, transparent 65%);
+}
+
+.heading { text-align: center; }
+.heading h2 {
+  font-size: clamp(25px, 2.3vw, 34px);
+  font-weight: 350;
+  letter-spacing: -.045em;
+  line-height: 1.2;
+}
+.heading p { margin-top: 12px; color: var(--muted); font-size: 11px; line-height: 1.7; }
+.rows { display: grid; gap: 20px; margin-top: 32px; }
+.viewport {
+  width: 100%;
+  overflow: hidden;
+  contain: paint;
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+.track {
+  display: flex;
+  width: max-content;
+  animation: drift var(--marquee-duration) linear infinite;
+  will-change: transform;
+}
+.viewport[data-direction="right"] .track { animation-direction: reverse; }
+.group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-around;
+  gap: var(--logo-gap);
+  min-width: 100vw;
+  list-style: none;
+  margin: 0;
+  padding: 10px calc(var(--logo-gap) / 2);
+}
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex: 0 0 var(--logo-width);
+  width: var(--logo-width);
+  height: 48px;
+}
+.logo span { font-size: 19px; font-weight: 450; letter-spacing: -.04em; white-space: nowrap; color: #dedbdb; opacity: .55; transition: opacity 220ms ease; }
+.logo img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 40px;
+  object-fit: contain;
+  filter: grayscale(1) brightness(1.65);
+  opacity: .48;
+  transition: opacity 220ms ease;
+}
+.logo[data-wordmark="false"] img { width: 32px; height: 32px; }
+/* Both groups have the same width, including the end spacing. Two groups cover
+   every viewport, so -50% lands exactly where the identical copy started. */
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+@media (hover: hover) and (pointer: fine) {
+  .rows:hover .track { animation-play-state: paused; }
+  .logo:hover img { opacity: .92; }
+  .logo:hover span { opacity: .92; }
+}
+
+@media (max-width: 699px) {
+  .section { --logo-gap: 40px; --logo-width: 170px; padding-top: 64px; }
+  .heading p { max-width: 270px; margin-inline: auto; font-size: 10px; }
+  .rows { gap: 10px; margin-top: 26px; }
+  .logo { height: 40px; }
+  .logo img { max-height: 32px; }
+  .logo[data-wordmark="false"] img { width: 26px; height: 26px; }
+  .logo span { font-size: 15px; }
+  .viewport {
+    mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track { width: 100%; animation: none; transform: none; will-change: auto; }
+  .viewport { mask-image: none; -webkit-mask-image: none; }
+  .group {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: min(100% - 2 * var(--gutter), 1120px);
+    min-width: 0;
+    gap: 20px;
+    margin-inline: auto;
+    padding-inline: 0;
+  }
+  .group[data-marquee-group="copy"] { display: none; }
+  .logo { width: 100%; min-width: 0; }
+  .logo img { transition: none; }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 699px) {
+  .group { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px 25px; }
+}

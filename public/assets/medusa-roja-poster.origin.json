@@ -1,0 +1,8 @@
+{
+  "source": "medusa_roja_animada_1080p_30fps.mp4",
+  "origin": "Video proporcionado por el usuario en la raíz del proyecto",
+  "derivedAsset": "medusa-roja-poster.webp",
+  "operation": "Fotograma a los 0.5 segundos, reducido a 960x540 y codificado WebP con calidad 0.85 mediante Canvas en Chromium",
+  "videoAsset": "medusa-roja.mp4",
+  "videoOperation": "Copia binaria sin recodificación del original de 1920x1080, 30fps y 4 segundos"
+}

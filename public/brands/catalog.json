@@ -1,0 +1,502 @@
+{
+  "web": [
+    {
+      "id": "html5",
+      "name": "HTML5",
+      "src": "/brands/html5.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "css3",
+      "name": "CSS3",
+      "src": "/brands/css3.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "src": "/brands/javascript.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "src": "/brands/typescript.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "src": "/brands/react.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "nextjs",
+      "name": "Next.js",
+      "src": "/brands/nextjs.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "vite",
+      "name": "Vite",
+      "src": "/brands/vite.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "tailwindcss",
+      "name": "Tailwind CSS",
+      "src": "/brands/tailwindcss.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js",
+      "src": "/brands/nodejs.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "npm",
+      "name": "npm",
+      "src": "/brands/npm.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "supabase",
+      "name": "Supabase",
+      "src": "/brands/supabase.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL / SQL",
+      "src": "/brands/postgresql.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "pglite",
+      "name": "PGlite",
+      "src": "/brands/pglite.svg",
+      "width": 240,
+      "height": 56,
+      "wordmark": true
+    },
+    {
+      "id": "indexeddb",
+      "name": "IndexedDB",
+      "src": "/brands/indexeddb.svg",
+      "width": 240,
+      "height": 56,
+      "wordmark": true
+    },
+    {
+      "id": "pwa",
+      "name": "PWA",
+      "src": "/brands/pwa.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare Pages",
+      "src": "/brands/cloudflare.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "zod",
+      "name": "Zod",
+      "src": "/brands/zod.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "radixui",
+      "name": "Radix UI",
+      "src": "/brands/radixui.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "shadcnui",
+      "name": "shadcn/ui",
+      "src": "/brands/shadcnui.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "heroui",
+      "name": "HeroUI",
+      "src": "/brands/heroui.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "lucide",
+      "name": "Lucide",
+      "src": "/brands/lucide.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "sonner",
+      "name": "Sonner",
+      "src": "/brands/sonner.svg",
+      "width": 240,
+      "height": 56,
+      "wordmark": true
+    },
+    {
+      "id": "cva",
+      "name": "Class Variance Authority",
+      "src": "/brands/cva.svg",
+      "width": 240,
+      "height": 56,
+      "wordmark": true
+    },
+    {
+      "id": "clsx",
+      "name": "clsx",
+      "src": "/brands/clsx.svg",
+      "width": 240,
+      "height": 56,
+      "wordmark": true
+    },
+    {
+      "id": "tailwindmerge",
+      "name": "Tailwind Merge",
+      "src": "/brands/tailwindmerge.svg",
+      "width": 240,
+      "height": 56,
+      "wordmark": true
+    },
+    {
+      "id": "tailwindanimate",
+      "name": "Tailwind CSS Animate",
+      "src": "/brands/tailwindanimate.svg",
+      "width": 240,
+      "height": 56,
+      "wordmark": true
+    },
+    {
+      "id": "idbkeyval",
+      "name": "idb-keyval",
+      "src": "/brands/idbkeyval.svg",
+      "width": 240,
+      "height": 56,
+      "wordmark": true
+    },
+    {
+      "id": "fflate",
+      "name": "fflate",
+      "src": "/brands/fflate.svg",
+      "width": 240,
+      "height": 56,
+      "wordmark": true
+    },
+    {
+      "id": "sharp",
+      "name": "Sharp",
+      "src": "/brands/sharp.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "inter",
+      "name": "Inter",
+      "src": "/brands/inter.svg",
+      "width": 240,
+      "height": 56,
+      "wordmark": true
+    },
+    {
+      "id": "postcss",
+      "name": "PostCSS",
+      "src": "/brands/postcss.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "autoprefixer",
+      "name": "Autoprefixer",
+      "src": "/brands/autoprefixer.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    }
+  ],
+  "native": [
+    {
+      "id": "csharp",
+      "name": "C#",
+      "src": "/brands/csharp.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "dotnet",
+      "name": ".NET 8",
+      "src": "/brands/dotnet.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "winforms",
+      "name": "Windows Forms",
+      "src": "/brands/winforms.svg",
+      "width": 240,
+      "height": 56,
+      "wordmark": true
+    },
+    {
+      "id": "c",
+      "name": "C",
+      "src": "/brands/c.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "cplusplus",
+      "name": "C++",
+      "src": "/brands/cplusplus.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "kotlin",
+      "name": "Kotlin",
+      "src": "/brands/kotlin.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "android",
+      "name": "Android",
+      "src": "/brands/android.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "androidx",
+      "name": "AndroidX",
+      "src": "/brands/androidx.svg",
+      "width": 240,
+      "height": 56,
+      "wordmark": true
+    },
+    {
+      "id": "camerax",
+      "name": "CameraX",
+      "src": "/brands/camerax.svg",
+      "width": 240,
+      "height": 56,
+      "wordmark": true
+    },
+    {
+      "id": "coroutines",
+      "name": "Kotlin Coroutines",
+      "src": "/brands/coroutines.svg",
+      "width": 240,
+      "height": 56,
+      "wordmark": true
+    },
+    {
+      "id": "materialdesign",
+      "name": "Material Design",
+      "src": "/brands/materialdesign.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "java",
+      "name": "Java / JVM 17",
+      "src": "/brands/java.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "groovy",
+      "name": "Groovy",
+      "src": "/brands/groovy.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "gradle",
+      "name": "Gradle",
+      "src": "/brands/gradle.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "electron",
+      "name": "Electron",
+      "src": "/brands/electron.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "electronbuilder",
+      "name": "electron-builder",
+      "src": "/brands/electronbuilder.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg",
+      "src": "/brands/ffmpeg.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "koffi",
+      "name": "Koffi",
+      "src": "/brands/koffi.svg",
+      "width": 240,
+      "height": 56,
+      "wordmark": true
+    },
+    {
+      "id": "jpegjs",
+      "name": "jpeg-js",
+      "src": "/brands/jpegjs.svg",
+      "width": 240,
+      "height": 56,
+      "wordmark": true
+    },
+    {
+      "id": "ndi",
+      "name": "NDI (opcional)",
+      "src": "/brands/ndi.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "directshow",
+      "name": "DirectShow",
+      "src": "/brands/directshow.svg",
+      "width": 240,
+      "height": 56,
+      "wordmark": true
+    },
+    {
+      "id": "naudio",
+      "name": "NAudio",
+      "src": "/brands/naudio.svg",
+      "width": 240,
+      "height": 56,
+      "wordmark": true
+    },
+    {
+      "id": "concentus",
+      "name": "Opus / Concentus",
+      "src": "/brands/concentus.svg",
+      "width": 240,
+      "height": 56,
+      "wordmark": true
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "src": "/brands/python.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "pillow",
+      "name": "Pillow",
+      "src": "/brands/pillow.svg",
+      "width": 240,
+      "height": 56,
+      "wordmark": true
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "src": "/brands/git.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright",
+      "src": "/brands/playwright.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "axecore",
+      "name": "Axe-core",
+      "src": "/brands/axecore.svg",
+      "width": 240,
+      "height": 56,
+      "wordmark": true
+    },
+    {
+      "id": "eslint",
+      "name": "ESLint",
+      "src": "/brands/eslint.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "junit",
+      "name": "JUnit",
+      "src": "/brands/junit.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    }
+  ]
+}

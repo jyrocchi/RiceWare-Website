@@ -1,0 +1,57 @@
+.background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  pointer-events: none;
+  /* Keep the strongest faces in the margins. Opacity is applied to the layer, not to the artwork. */
+  mask-image: linear-gradient(90deg, #0007 0%, #0006 13%, #0002 29% 69%, #0006 88%, #0007 100%);
+}
+
+.background canvas {
+  display: block;
+}
+
+.still {
+  position: absolute;
+  inset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .background canvas { opacity: 0; }
+  .background canvas[data-aha-rain-ready], .still {
+    opacity: 1;
+    animation: reveal-cards 2.2s ease-in-out both;
+  }
+}
+
+@keyframes reveal-cards {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.still > span {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: clamp(44px, var(--size), 142px);
+  aspect-ratio: 2 / 3;
+  border-radius: 3.5% / 2.33%;
+  background: var(--card-art) center / contain no-repeat;
+  transform: translate(-50%, -50%) perspective(480px) rotate(var(--angle)) rotateY(var(--tilt));
+}
+
+.still > span:nth-child(1) { --x: 7%; --y: 38%; --size: 9vmin; --angle: -24deg; --tilt: -22deg; }
+.still > span:nth-child(2) { --x: 91%; --y: 27%; --size: 12vmin; --angle: 19deg; --tilt: -19deg; }
+.still > span:nth-child(3) { --x: 72%; --y: 79%; --size: 10vmin; --angle: 32deg; --tilt: 37deg; }
+.still > span:nth-child(4) { --x: 21%; --y: 83%; --size: 8vmin; --angle: -19deg; --tilt: 22deg; }
+.still > span:nth-child(5) { --x: 93%; --y: 63%; --size: 13vmin; --angle: -16deg; --tilt: 17deg; }
+
+@media (max-width: 699px) {
+  .background { mask-image: linear-gradient(90deg, #0005, #0004 10%, #0002 27% 75%, #0004 92%, #0005); }
+  .still > span:nth-child(3) { --x: 78%; --y: 83%; }
+  .still > span:nth-child(4) { --x: 15%; --y: 69%; }
+}

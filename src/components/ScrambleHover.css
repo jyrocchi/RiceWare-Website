@@ -1,0 +1,73 @@
+:root {
+  --rw-motion-red: #ff3048;
+  --rw-motion-white: #f5f5f5;
+  --rw-scramble-color-duration: 140ms;
+  --rw-motion-black: #000;
+  --rw-motion-deep-scarlet: #b71734;
+}
+
+.rw-scramble {
+  position: relative;
+  --rw-scramble-accent: var(--rw-motion-red);
+  transition: color var(--rw-scramble-color-duration) ease;
+}
+
+.rw-scramble[data-scramble-base="red"] { --rw-scramble-accent: var(--rw-motion-white); }
+.rw-scramble[data-scramble-active] { color: var(--rw-scramble-filled-accent, var(--rw-scramble-accent)); }
+.rw-scramble[data-scrambling] > .rw-scramble__original { color: transparent; }
+
+.rw-scramble__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.rw-scramble__glyph {
+  position: absolute;
+  white-space: nowrap;
+  transform-origin: left center;
+}
+
+:is(.button-primary, .mini-cta, .menu-toggle, .capsule-nav a[aria-current]) {
+  --rw-scramble-filled-accent: var(--rw-motion-black);
+}
+
+/* The header CTA switches to a dark fill at the tablet breakpoint. */
+@media (width > 999px) {
+  .header-cta { --rw-scramble-filled-accent: var(--rw-motion-black); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rw-scramble { transition: none; }
+  .rw-scramble[data-scrambling] > .rw-scramble__original { color: inherit; }
+  .rw-scramble__overlay { display: none; }
+}
+
+::highlight(rw-global-scarlet), ::highlight(rw-focus-scarlet) { color: var(--rw-motion-red); }
+::highlight(rw-global-white), ::highlight(rw-focus-white) { color: var(--rw-motion-white); }
+::highlight(rw-global-deep-scarlet), ::highlight(rw-focus-deep-scarlet) { color: var(--rw-motion-deep-scarlet); }
+::highlight(rw-global-on-fill), ::highlight(rw-focus-on-fill) { color: var(--rw-motion-black); }
+::highlight(rw-global-hidden) { color: transparent; }
+
+.rw-global-scramble__glyph[data-tone="scarlet"] { color: var(--rw-motion-red); }
+.rw-global-scramble__glyph[data-tone="white"] { color: var(--rw-motion-white); }
+.rw-global-scramble__glyph[data-tone="deep-scarlet"] { color: var(--rw-motion-deep-scarlet); }
+.rw-global-scramble__glyph[data-tone="on-fill"] { color: var(--rw-motion-black); }
+
+.rw-global-scramble {
+  position: fixed;
+  inset: 0;
+  overflow: clip;
+  z-index: 101;
+  pointer-events: none;
+  user-select: none;
+}
+
+.rw-global-scramble:empty { display: none; }
+.rw-global-scramble__glyph {
+  position: absolute;
+  white-space: nowrap;
+  transform-origin: left center;
+}
