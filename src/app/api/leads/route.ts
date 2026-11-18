@@ -41,26 +41,34 @@ export async function POST(request: NextRequest) {
     if (insertError || !lead) throw insertError || new Error("Lead insert failed");
 
     let notificationSent = false;
+    let resendStatus: number | undefined;
     try {
-      const notificationResponse = await fetch(config.notificationWebhookUrl, {
+      const notificationResponse = await fetch("https://api.resend.com/emails", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          Authorization: `Bearer ${config.resendApiKey}`,
+          "Content-Type": "application/json",
+        },
         body: JSON.stringify({
-          token: config.notificationToken,
+          from: config.resendFromEmail,
+          to: [config.leadsNotificationEmail],
           subject: `Nueva solicitud de ${requirements.name.replace(/[\r\n]+/g, " ").slice(0, 100)} — RiceWare.AI`,
-          replyTo: requirements.email,
+          reply_to: [requirements.email],
           text: formatSummary(requirements),
         }),
         signal: AbortSignal.timeout(10000),
-        redirect: "follow",
+        redirect: "error",
       });
-      const notificationResult = await notificationResponse.json().catch(() => null) as { sent?: boolean } | null;
-      if (!notificationResponse.ok || notificationResult?.sent !== true) throw new Error("Notification delivery failed");
+      resendStatus = notificationResponse.status;
+      if (!notificationResponse.ok) throw new Error("Resend refused the notification");
+      const notificationResult = await notificationResponse.json().catch(() => null) as { id?: string } | null;
+      if (typeof notificationResult?.id !== "string" || !notificationResult.id) throw new Error("Resend did not return an email ID");
       notificationSent = true;
       const { error: statusError } = await supabase.from("leads").update({ notification_sent: true }).eq("id", lead.id);
       if (statusError) console.error("Lead notification status could not be updated.");
     } catch {
-      console.error("Lead was stored, but its notification email could not be sent.");
+      if (notificationSent) console.error("Lead notification status could not be updated.");
+      else console.error("Lead was stored, but Resend did not confirm the notification.", { status: resendStatus });
     }
 
     return NextResponse.json({ received: true, notificationSent }, { status: 201, headers: { "Cache-Control": "no-store" } });

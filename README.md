@@ -54,7 +54,7 @@ En Cloudflare, usa la raíz del repositorio, `npm run cf:build` para compilar y 
 
 - Inicio: hero editorial, medusa, tarjetas flotantes, beneficios, presentación, servicios desplegables, cuatro pasos de proceso, carrusel de proyectos realizados y concepto, y CTA.
 - Contacto: tres pasos —proyecto, funcionalidades y contacto—, validación accesible, persistencia en `sessionStorage`, consentimiento, resumen editable, copia y descarga TXT.
-- API `/api/leads`: validación Zod compartida, comprobación de origen, límite de tamaño, campo antispam y limitación de intentos. Guarda solicitudes en Supabase y envía avisos por Gmail mediante una aplicación web de Google Apps Script.
+- API `/api/leads`: validación Zod compartida, comprobación de origen, límite de tamaño, campo antispam y limitación de intentos. Guarda solicitudes en Supabase y envía el resumen por correo mediante Resend.
 - SEO básico, favicon, fuentes locales, foco visible, navegación sticky, menú móvil y `prefers-reduced-motion`.
 
 ## Configuración de solicitudes y avisos
@@ -65,17 +65,23 @@ Usar `.env.example` como base para `.env.local`:
 | --- | --- |
 | `SUPABASE_URL` | URL HTTPS del proyecto Supabase. Solo se utiliza desde el servidor. |
 | `SUPABASE_SECRET_KEY` | Secret API key de Supabase. Nunca usar un prefijo `NEXT_PUBLIC_` ni incluirla en código cliente. |
-| `LEADS_NOTIFICATION_WEBHOOK_URL` | URL HTTPS `/exec` de la aplicación web de Google Apps Script. Solo se utiliza desde el servidor. |
-| `LEADS_NOTIFICATION_TOKEN` | Token aleatorio compartido entre Vercel y las propiedades del script; solo se utiliza desde el servidor. |
+| `RESEND_API_KEY` | Clave de Resend con permiso de envío. Solo se utiliza desde el servidor. |
+| `RESEND_FROM_EMAIL` | Remitente de un dominio verificado, por ejemplo `RiceWare.AI <contacto@riceware.site>`. |
+| `LEADS_NOTIFICATION_EMAIL` | Dirección que recibe los avisos del formulario. Puede ser una cuenta de Gmail u otro proveedor. |
 | `NEXT_PUBLIC_SITE_URL` | Origen público real, por ejemplo `https://tu-dominio.com`. Debe coincidir con el despliegue y se utiliza para validar el origen y los metadatos. |
 
 La tabla `public.leads` se crea con `supabase/migrations/20261115000000_create_leads.sql`; RLS está activado y la tabla no permite acceso a roles públicos. La clave secreta solo se usa desde la ruta de servidor.
 
-Para avisos sin un dominio propio, copiar `google-apps-script/lead-notifications.gs` en un proyecto de Google Apps Script. En **Project Settings → Script Properties**, definir `LEADS_NOTIFICATION_EMAIL` con el correo destinatario y `LEADS_NOTIFICATION_TOKEN` con un token aleatorio. Desplegar como Web app, ejecutar como la cuenta de Gmail y permitir acceso `Anyone`; autorizar el envío de correo. Copiar la URL `/exec` del despliegue y configurar las cuatro variables de servidor en Vercel (las dos de Supabase y las dos de Apps Script) para Production. El valor del token debe coincidir en Vercel y Apps Script.
+En **Supabase → Table Editor → leads**, comprueba que estén las columnas `id`, `created_at`, `source`, `requirements` (`jsonb`) y `notification_sent`. Si aún no existe la tabla, ejecuta la migración inicial en **SQL Editor**. Si ya existe con otro esquema, revisa sus columnas antes de migrar: `CREATE TABLE IF NOT EXISTS` no modifica una tabla existente. Las respuestas del formulario vigente se guardan en `requirements` sin agregar columnas ni reescribir solicitudes anteriores.
+
+1. Agrega `riceware.site` (o un subdominio) en [Resend → Domains](https://resend.com/domains), publica los registros DNS que indique Resend y espera a que verifique el dominio remitente.
+2. Crea una clave en [Resend → API Keys](https://resend.com/api-keys) con permiso de envío y, si está disponible, restríngela al dominio verificado.
+3. Antes de desplegar, carga las variables de servidor (Supabase y Resend) en **Cloudflare → Workers & Pages → riceware-ai → Settings → Variables and Secrets**. Usa el tipo **Secret** para `SUPABASE_SECRET_KEY` y `RESEND_API_KEY`; los demás valores pueden ser variables de texto. `keep_vars` conserva las variables de texto del panel al desplegar con Wrangler. Para desarrollo local usa `.env.local`. No uses el prefijo `NEXT_PUBLIC_` para estas variables. El webhook y el token de Google Apps Script ya no se usan.
+4. Envía una solicitud de prueba desde `/contacto`. El aviso se manda a `LEADS_NOTIFICATION_EMAIL`, y el campo `Reply-To` permite responder directamente al cliente. Para una prueba previa a la verificación del dominio puedes usar `onboarding@resend.dev` como remitente: el destinatario debe ser el correo de tu propia cuenta de Resend.
 
 Sin todas las variables requeridas, el sitio muestra **Integración de envío pendiente** y permite exportar el resumen. No simula una solicitud enviada ni anuncia una IA conectada. Si el correo de aviso falla después de guardar la solicitud, el registro permanece en Supabase con `notification_sent = false`.
 
-Cada registro guarda el origen y los requisitos:
+Cada registro guarda el origen y las respuestas de los tres pasos. `website` es el campo antispam y no se guarda:
 
 ```json
 {
@@ -97,7 +103,7 @@ Cada registro guarda el origen y los requisitos:
 }
 ```
 
-La API responde con éxito cuando el registro queda guardado. Un fallo de Supabase muestra un error y conserva el borrador; un fallo del aviso no duplica el lead y deja `notification_sent` en `false`. El límite antispam en memoria es por instancia (5 intentos / 10 minutos); para un despliegue con varias réplicas se debe usar un limitador compartido o el gateway de la plataforma. El proxy de producción debe establecer `x-forwarded-for` de forma fiable.
+La API responde con éxito cuando el registro queda guardado. Un fallo de Supabase muestra un error y conserva el borrador; si Resend no acepta el aviso, el registro sigue disponible con `notification_sent` en `false`. El valor `true` indica que Resend aceptó el correo; la entrega final se consulta en su panel. El límite antispam en memoria es por instancia (5 intentos / 10 minutos); para un despliegue con varias réplicas se debe usar un limitador compartido o el gateway de la plataforma. El proxy de producción debe establecer `x-forwarded-for` de forma fiable.
 
 Antes de habilitar el envío público, completar los datos reales del responsable y la política de privacidad en `src/components/footer.tsx`. La síntesis de requisitos con un modelo IA y las credenciales de su proveedor siguen siendo una integración externa por definir.
 
@@ -109,7 +115,7 @@ npm run typecheck
 npm test
 ```
 
-Las pruebas Playwright arrancan y cierran una instancia de producción en el puerto 3100. Utilizan Chrome instalado (`channel: "chrome"`). Comprueban 360, 390, 768, 1024, 1440 y 1920 px; menú/teclado, movimiento reducido, formulario, recarga del borrador, resumen/edición/descarga, validación API y reglas automáticas WCAG AA con Axe. Ejecutarlas sin credenciales de Supabase/Apps Script; no realizan envíos reales.
+Las pruebas Playwright arrancan y cierran una instancia de producción en el puerto 3100. Utilizan Chrome instalado (`channel: "chrome"`). Comprueban 360, 390, 768, 1024, 1440 y 1920 px; menú/teclado, movimiento reducido, formulario, recarga del borrador, resumen/edición/descarga, validación API y reglas automáticas WCAG AA con Axe. Ejecutarlas sin credenciales de Supabase ni Resend; los servicios externos se simulan en las pruebas de envío.
 
 Capturas de revisión: `.impeccable/review/`. Las pruebas regeneran los estados de inicio, contacto y resumen. Los resultados automáticos de accesibilidad complementan la revisión visual y de teclado.
 
