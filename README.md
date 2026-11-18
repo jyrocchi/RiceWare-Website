@@ -44,6 +44,12 @@ npm start
 
 Inter se sirve localmente desde `@fontsource-variable/inter`: no se solicita a Google Fonts durante la visita ni la compilación.
 
+## Despliegue en Cloudflare
+
+Producción: [riceware.site](https://riceware.site). El Worker `riceware-ai` usa OpenNext y Workers Builds para desplegar los cambios enviados a `main`.
+
+En Cloudflare, usa la raíz del repositorio, `npm run cf:build` para compilar y `npm run cf:deploy` para publicar. Configura `NODE_VERSION=22` y `NEXT_PUBLIC_SITE_URL=https://riceware.site` como variables de compilación. El resultado de cada despliegue se puede consultar en **Workers & Pages → riceware-ai → Builds**.
+
 ## Implementado
 
 - Inicio: hero editorial, medusa, tarjetas flotantes, beneficios, presentación, servicios desplegables, cuatro pasos de proceso, carrusel de proyectos realizados y concepto, y CTA.
