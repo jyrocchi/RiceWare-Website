@@ -58,7 +58,8 @@ export async function POST(request: NextRequest) {
           text: formatSummary(requirements),
         }),
         signal: AbortSignal.timeout(10000),
-        redirect: "error",
+        // Workers only supports follow/manual. The status check rejects any 3xx.
+        redirect: "manual",
       });
       resendStatus = notificationResponse.status;
       if (!notificationResponse.ok) throw new Error("Resend refused the notification");
