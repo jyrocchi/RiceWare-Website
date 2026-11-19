@@ -48,6 +48,7 @@ export async function POST(request: NextRequest) {
         headers: {
           Authorization: `Bearer ${config.resendApiKey}`,
           "Content-Type": "application/json",
+          "User-Agent": "RiceWare.AI/1.0",
         },
         body: JSON.stringify({
           from: config.resendFromEmail,
@@ -66,9 +67,15 @@ export async function POST(request: NextRequest) {
       notificationSent = true;
       const { error: statusError } = await supabase.from("leads").update({ notification_sent: true }).eq("id", lead.id);
       if (statusError) console.error("Lead notification status could not be updated.");
-    } catch {
+    } catch (error) {
       if (notificationSent) console.error("Lead notification status could not be updated.");
-      else console.error("Lead was stored, but Resend did not confirm the notification.", { status: resendStatus });
+      else console.error({
+        message: "Lead was stored, but Resend did not confirm the notification.",
+        resendStatus: resendStatus ?? null,
+        reason: resendStatus !== undefined
+          ? (resendStatus >= 200 && resendStatus < 300 ? "missing_email_id" : "http_error")
+          : (error instanceof Error && error.name === "TimeoutError" ? "timeout" : "request_failed"),
+      });
     }
 
     return NextResponse.json({ received: true, notificationSent }, { status: 201, headers: { "Cache-Control": "no-store" } });
