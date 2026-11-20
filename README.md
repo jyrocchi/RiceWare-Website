@@ -1,4 +1,4 @@
-# RiceWare.AI
+# RiceWare
 
 Sitio de soluciones web con IA, implementado con Next.js App Router, React, TypeScript y Tailwind CSS. Reproduce la dirección editorial negra/escarlata de las referencias incluidas. La medusa utiliza el video local suministrado por el usuario, integrado en el hero, la tarjeta flotante y contacto.
 
@@ -68,7 +68,7 @@ Usar `.env.example` como base para `.env.local`:
 | `SUPABASE_URL` | URL HTTPS del proyecto Supabase. Solo se utiliza desde el servidor. |
 | `SUPABASE_SECRET_KEY` | Secret API key de Supabase. Nunca usar un prefijo `NEXT_PUBLIC_` ni incluirla en código cliente. |
 | `RESEND_API_KEY` | Clave de Resend con permiso de envío. Solo se utiliza desde el servidor. |
-| `RESEND_FROM_EMAIL` | Remitente de un dominio verificado, por ejemplo `RiceWare.AI <contacto@riceware.site>`. |
+| `RESEND_FROM_EMAIL` | Remitente de un dominio verificado, por ejemplo `RiceWare <contacto@riceware.site>`. |
 | `LEADS_NOTIFICATION_EMAIL` | Dirección que recibe los avisos del formulario. Puede ser una cuenta de Gmail u otro proveedor. |
 | `NEXT_PUBLIC_SITE_URL` | Origen público real, por ejemplo `https://tu-dominio.com`. Debe coincidir con el despliegue y se utiliza para validar el origen y los metadatos. |
 
@@ -137,7 +137,7 @@ Capturas de revisión: `.impeccable/review/`. Las pruebas regeneran los estados 
 
 ### Stack tecnológico en dos filas
 
-El componente reutilizable `LogoMarquee` aparece tras el hero y antes del statement centrado sobre RiceWare.AI. Muestra 62 tecnologías y familias de herramientas verificadas en los proyectos de `Desktop/aqui todo`, con 41 iconos de origen y nombres tipográficos para las que no tienen icono disponible. El detalle de la revisión está en `docs/technology-inventory.md`.
+El componente reutilizable `LogoMarquee` aparece tras el hero y antes del statement centrado sobre RiceWare. Muestra 62 tecnologías y familias de herramientas verificadas en los proyectos de `Desktop/aqui todo`, con 41 iconos de origen y nombres tipográficos para las que no tienen icono disponible. El detalle de la revisión está en `docs/technology-inventory.md`.
 
 - Configuración: `src/lib/technologies.json` y `src/lib/brands.ts`.
 - Recursos locales: `public/brands/`; procedencia y licencias en `SOURCES.json` y `LICENSES.txt`.
@@ -158,6 +158,6 @@ El componente reutilizable `LogoMarquee` aparece tras el hero y antes del statem
 
 ## Referencias y skills
 
-`CONTEXTO_OPENCODE.md`, `design-tokens.json` y `referencias/` se conservan como fuentes del encargo. RiceWare.AI sustituye SCARLET.AI por la instrucción más reciente del usuario. El marco rojo exterior de las láminas no pertenece al sitio. No se reutilizan sus cifras, testimonios ni ubicaciones como afirmaciones comerciales; AgroCamp y JyroCam son los proyectos realizados que el usuario aportó al portfolio, y RiceSpace está identificado como concepto.
+`CONTEXTO_OPENCODE.md`, `design-tokens.json` y `referencias/` se conservan como fuentes del encargo. RiceWare es la marca actual del sitio. El marco rojo exterior de las láminas no pertenece al sitio. No se reutilizan sus cifras, testimonios ni ubicaciones como afirmaciones comerciales; AgroCamp y JyroCam son los proyectos realizados que el usuario aportó al portfolio, y RiceSpace está identificado como concepto.
 
 Skills locales: `.agents/skills/emil-design-eng`, `.agents/skills/design-taste-frontend`, `.opencode/skills/impeccable`. Se aplican sus criterios de acabado, interacción y revisión, preservando la composición explícita del usuario sobre recomendaciones genéricas de plantillas o paletas.
