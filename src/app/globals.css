@@ -59,7 +59,6 @@ body:has(> [data-aha-transition]) > .site-header { pointer-events: none; }
 .site-header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; }
 .brand { display: inline-flex; align-items: center; gap: 9px; font-size: 23px; font-weight: 520; letter-spacing: -.055em; }
 .brand > svg { width: 31px; height: 31px; color: var(--scarlet); }
-.brand-ai { font-weight: 350; }
 .capsule-nav { display: flex; align-items: center; padding: 4px; background: linear-gradient(105deg, #121010, #1b0909); border: 1px solid #4c2c2b; border-radius: 100px; }
 .capsule-nav a { min-height: 34px; display: flex; align-items: center; justify-content: center; padding: 8px 21px; font-size: 12px; border-radius: 100px; transition: background-color 180ms, color 180ms; }
 .capsule-nav a[aria-current="page"], .capsule-nav a[aria-current="location"] { background: #cf2a23; box-shadow: inset 0 1px #ff8d7d7a, 0 0 14px #ff38131a; }

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, CheckCheck, Copy, Download, FileText, Loader2, Pencil, RotateCcw } from "lucide-react";
 import { emptyRequirements, featureOptions, formatSummary, projectTypes, requirementsSchema, stepFields, validateStep, type Requirements } from "@/lib/requirements";
+import { site } from "@/lib/site";
 
 const STORAGE_KEY = "riceware-requirements-v1";
 const stepTitles = ["Tu proyecto", "Las funcionalidades", "Tu contacto"];
@@ -127,7 +128,7 @@ export function RequirementsWizard({ sendingEnabled }: { sendingEnabled: boolean
 
   function downloadSummary() {
     const url = URL.createObjectURL(new Blob([formatSummary(data)], { type: "text/plain;charset=utf-8" }));
-    const anchor = document.createElement("a"); anchor.href = url; anchor.download = "RiceWare-AI-requisitos.txt"; anchor.click();
+    const anchor = document.createElement("a"); anchor.href = url; anchor.download = `${site.name}-requisitos.txt`; anchor.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000); setStatus("Resumen descargado. Tus datos no se han enviado.");
   }
 
@@ -173,7 +174,7 @@ export function RequirementsWizard({ sendingEnabled }: { sendingEnabled: boolean
           <div className="consent-field"><label><input {...fieldProps("consent")} type="checkbox" checked={data.consent} onChange={(e) => update("consent", e.target.checked)} /><span>Acepto el tratamiento de mis datos para preparar y atender esta solicitud.</span></label><details><summary>¿Cómo se utilizan mis datos?</summary><p>El borrador se guarda en esta pestaña hasta cerrar la sesión o eliminarlo. Copiar y descargar no envían datos. {sendingEnabled ? "Al enviar, guardamos tus respuestas en Supabase y usamos Resend para enviar el resumen al equipo por correo." : "La integración de envío está pendiente; por ahora tus respuestas permanecen en tu navegador."}</p></details>{errors.consent && <p className="field-error" id="consent-error">{errors.consent}</p>}</div>
         </>}
       </div>}
-      {review && <><RequirementSummary data={data} onEdit={changeStep} />{!sendingEnabled && <div className="integration-notice"><FileText size={17} aria-hidden="true" /><div><strong>Integración de envío pendiente</strong><p>Tu resumen está listo. Puedes copiarlo o descargarlo; todavía no se ha enviado a RiceWare.AI.</p></div></div>}<div className="summary-actions"><button type="button" className="button button-secondary" onClick={copySummary}><Copy size={15} aria-hidden="true" />Copiar resumen</button><button type="button" className="button button-secondary" onClick={downloadSummary}><Download size={15} aria-hidden="true" />Descargar resumen</button></div>{sendingEnabled && !sent && <button className="button button-primary send-button" type="button" disabled={sending} onClick={send}>{sending ? <Loader2 size={16} className="spinner" aria-hidden="true" /> : <ArrowUpRight size={16} aria-hidden="true" />}{sending ? "Enviando solicitud…" : "Enviar solicitud"}</button>}{sent && <div className="sent-notice"><CheckCheck size={22} aria-hidden="true" />Solicitud recibida</div>}</>}
+      {review && <><RequirementSummary data={data} onEdit={changeStep} />{!sendingEnabled && <div className="integration-notice"><FileText size={17} aria-hidden="true" /><div><strong>Integración de envío pendiente</strong><p>Tu resumen está listo. Puedes copiarlo o descargarlo; todavía no se ha enviado a {site.name}.</p></div></div>}<div className="summary-actions"><button type="button" className="button button-secondary" onClick={copySummary}><Copy size={15} aria-hidden="true" />Copiar resumen</button><button type="button" className="button button-secondary" onClick={downloadSummary}><Download size={15} aria-hidden="true" />Descargar resumen</button></div>{sendingEnabled && !sent && <button className="button button-primary send-button" type="button" disabled={sending} onClick={send}>{sending ? <Loader2 size={16} className="spinner" aria-hidden="true" /> : <ArrowUpRight size={16} aria-hidden="true" />}{sending ? "Enviando solicitud…" : "Enviar solicitud"}</button>}{sent && <div className="sent-notice"><CheckCheck size={22} aria-hidden="true" />Solicitud recibida</div>}</>}
       {!review && <div className="wizard-navigation">{step > 0 ? <button type="button" className="back-button" onClick={() => changeStep(step - 1)}><ArrowLeft size={16} aria-hidden="true" />Atrás</button> : <span className="step-note">A tu ritmo, sin compromiso.</span>}<button type="submit" className="button button-primary">{step === stepTitles.length - 1 ? "Revisar resumen" : "Continuar"}<ArrowRight size={16} aria-hidden="true" /></button></div>}
       <p className="form-status" role="status" aria-live="polite">{status}</p>
     </form>

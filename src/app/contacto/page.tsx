@@ -2,8 +2,18 @@ import type { Metadata } from "next";
 import { HeroJellyfish } from "@/components/ui";
 import { RequirementsWizard } from "@/components/requirements-wizard";
 import { isLeadDeliveryConfigured } from "@/lib/lead-config";
+import { openGraphDefaults } from "@/lib/seo";
+import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Definamos tu proyecto", description: "Cuéntanos tu idea y define los objetivos y funcionalidades de tu proyecto web con el asistente de RiceWare.AI." };
+const title = "Contacto para proyectos web y de aplicaciones";
+const description = `Cuéntale a ${site.name} qué necesitas y define los requisitos de tu sitio web, aplicación nativa o integración con IA con nuestro asistente.`;
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: "/contacto" },
+  openGraph: { ...openGraphDefaults, title: `${title} | ${site.name}`, description, url: "/contacto" },
+};
 export const dynamic = "force-dynamic";
 
 export default function ContactPage() {

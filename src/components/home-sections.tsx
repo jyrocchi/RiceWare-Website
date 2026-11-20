@@ -3,6 +3,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Asterisk, Check, Layers3, ListChec
 import { ActionLink, DotLabel, HeroJellyfish } from "./ui";
 import { LogoMarquee } from "./logo-marquee";
 import { brandMarquee } from "@/lib/brands";
+import { site } from "@/lib/site";
 import { ProjectCarousel } from "./project-carousel";
 import { ScrambleHover } from "./ScrambleHover";
 
@@ -12,7 +13,7 @@ function BenefitCard({ title, description, icon: Icon }: { title: string; descri
 
 function FloatingInfoCard({ secondary = false }: { secondary?: boolean }) {
   if (secondary) return <div className="floating-info floating-info-secondary"><div className="card-top"><span>Hecho para tu negocio</span></div><h2>Tu idea.<br />Su propia solución.</h2><div className="capability-grid"><span><Layers3 size={13} />Web apps</span><span><ScanLine size={13} />Diseño UX</span><span><Workflow size={13} />Integraciones</span><span><Sparkles size={13} />IA aplicada</span></div><AhaLink href="/contacto" className="mini-cta"><ScrambleHover withinControl>Hablemos</ScrambleHover><ArrowUpRight size={13} aria-hidden="true" /></AhaLink></div>;
-  return <div className="floating-info floating-info-primary"><div className="card-top"><span>RiceWare.AI</span><span>01 / 04</span></div><HeroJellyfish className="card-jelly" /><div className="card-info-title"><span className="status-dot" /><h2>Requerimientos<br />claros.</h2><p>El comienzo de una buena solución.</p></div></div>;
+  return <div className="floating-info floating-info-primary"><div className="card-top"><span>{site.name}</span><span>01 / 04</span></div><HeroJellyfish className="card-jelly" /><div className="card-info-title"><span className="status-dot" /><h2>Requerimientos<br />claros.</h2><p>El comienzo de una buena solución.</p></div></div>;
 }
 
 export function HomeHero() {
@@ -38,13 +39,13 @@ export function ProjectTechnologyStack() {
 }
 
 export function HomeStatement() {
-  return <section className="hero-statement wrap" id="nosotros" aria-label="Sobre RiceWare.AI">
-    <h2>Diseñamos soluciones web, aplicaciones nativas e integraciones con IA, partiendo de <span>requisitos bien definidos</span> para crear experiencias que aporten valor real.</h2>
+  return <section className="hero-statement wrap" id="nosotros" aria-label={`Sobre ${site.name}`}>
+    <h2>Desde Molina, en la Región del Maule, desarrollamos sitios web, aplicaciones nativas e integraciones con IA. Partimos de <span>requisitos bien definidos</span> para construir lo que tu negocio necesita.</h2>
   </section>;
 }
 
 export function AboutSection() {
-  return <section className="about-section wrap" aria-labelledby="about-title"><div className="about-main"><h2 id="about-title">Tu proyecto empieza<br />con buenas preguntas.</h2><ActionLink href="/contacto" secondary>Definir mi proyecto</ActionLink><div className="about-schematic" aria-hidden="true"><span>Tu idea</span><i /><span><Asterisk size={26} />RiceWare.AI</span><i /><span>Tu solución</span></div></div><div className="about-detail"><Orbit size={32} strokeWidth={1} aria-hidden="true" /><h3>Entendemos el problema.<br /><span>Después escribimos el código.</span></h3><p>Escuchamos lo que necesitas, identificamos las prioridades y conectamos cada decisión de diseño con un objetivo de tu negocio.</p><AhaLink href="#proceso" className="text-link">Así trabajamos<ArrowUpRight size={17} aria-hidden="true" /></AhaLink></div></section>;
+  return <section className="about-section wrap" aria-labelledby="about-title"><div className="about-main"><h2 id="about-title">Tu proyecto empieza<br />con buenas preguntas.</h2><ActionLink href="/contacto" secondary>Definir mi proyecto</ActionLink><div className="about-schematic" aria-hidden="true"><span>Tu idea</span><i /><span><Asterisk size={26} />{site.name}</span><i /><span>Tu solución</span></div></div><div className="about-detail"><Orbit size={32} strokeWidth={1} aria-hidden="true" /><h3>Entendemos el problema.<br /><span>Después escribimos el código.</span></h3><p>Escuchamos lo que necesitas, identificamos las prioridades y conectamos cada decisión de diseño con un objetivo de tu negocio.</p><AhaLink href="#proceso" className="text-link">Así trabajamos<ArrowUpRight size={17} aria-hidden="true" /></AhaLink></div></section>;
 }
 
 const steps = [

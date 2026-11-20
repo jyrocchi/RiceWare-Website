@@ -3,9 +3,10 @@ import { ArrowUpRight, Asterisk } from "lucide-react";
 import type { ReactNode } from "react";
 import { JellyfishVideo } from "./jellyfish-video";
 import { ScrambleHover } from "./ScrambleHover";
+import { site } from "@/lib/site";
 
 export function Brand({ footer = false }: { footer?: boolean }) {
-  return <AhaLink className={`brand${footer ? " brand-footer" : ""}`} href="/" aria-label="RiceWare.AI — Inicio"><Asterisk aria-hidden="true" strokeWidth={2.5} /><span>RiceWare<span className="brand-ai">.AI</span></span></AhaLink>;
+  return <AhaLink className={`brand${footer ? " brand-footer" : ""}`} href="/" aria-label={`${site.name} — Inicio`}><Asterisk aria-hidden="true" strokeWidth={2.5} /><span>{site.name}</span></AhaLink>;
 }
 
 export function ActionLink({ href, children, secondary = false, className = "" }: { href: string; children: ReactNode; secondary?: boolean; className?: string }) {

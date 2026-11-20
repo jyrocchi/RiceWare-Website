@@ -188,7 +188,7 @@ test("asistente: validación, persistencia, resumen editable y descarga sin env�
   await expect(page.getByText("Educación y formación", { exact: true })).toBeVisible();
   const downloadPromise = page.waitForEvent("download");
   await page.getByRole("button", { name: "Descargar resumen" }).click();
-  expect((await downloadPromise).suggestedFilename()).toBe("RiceWare-AI-requisitos.txt");
+  expect((await downloadPromise).suggestedFilename()).toBe("riceware-requisitos.txt");
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({ path: ".impeccable/review/contact-summary.png", fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 });

@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { formatSummary, requirementsSchema } from "@/lib/requirements";
 import { getLeadDeliveryConfig } from "@/lib/lead-config";
+import { site } from "@/lib/site";
 
 export const runtime = "nodejs";
 const attempts = new Map<string, { count: number; expires: number }>();
@@ -53,7 +54,7 @@ export async function POST(request: NextRequest) {
         body: JSON.stringify({
           from: config.resendFromEmail,
           to: [config.leadsNotificationEmail],
-          subject: `Nueva solicitud de ${requirements.name.replace(/[\r\n]+/g, " ").slice(0, 100)} — RiceWare.AI`,
+          subject: `Nueva solicitud de ${requirements.name.replace(/[\r\n]+/g, " ").slice(0, 100)} — ${site.name}`,
           reply_to: [requirements.email],
           text: formatSummary(requirements),
         }),

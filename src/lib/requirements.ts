@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { site } from "./site";
 
 export const projectTypes = ["Sitio corporativo", "E-commerce", "Landing page", "Aplicación web", "Aún no lo sé"] as const;
 export const featureOptions = ["Catálogo", "Reservas", "Cuentas de usuario", "Panel de administración", "Integraciones e IA", "Formularios", "Otras"] as const;
@@ -40,7 +41,7 @@ export function validateStep(data: Requirements, step: number) {
 }
 
 export function formatSummary(data: Omit<Requirements, "website">) {
-  return ["RiceWare.AI — Resumen de requisitos", "", "01 / Proyecto", `Tipo: ${data.projectType}`, `Rubro: ${data.industry}`, `Objetivo: ${data.objective}`,
+  return [`${site.name} — Resumen de requisitos`, "", "01 / Proyecto", `Tipo: ${data.projectType}`, `Rubro: ${data.industry}`, `Objetivo: ${data.objective}`,
     "", "02 / Funcionalidades", `Necesidades: ${data.features.join(", ") || "Por definir"}`, `Otras: ${data.otherFeatures || "No indicadas"}`,
     ...(data.activeUsers.trim() ? [`Usuarios activos en la empresa: ${data.activeUsers.trim()}`] : []),
     "", "03 / Contacto", `Nombre: ${data.name}`, `Correo: ${data.email}`, `Empresa: ${data.company || "No indicada"}`, `Teléfono: ${data.phone || "No indicado"}`,
