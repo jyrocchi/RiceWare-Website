@@ -57,6 +57,6 @@ export const showcaseProjects: readonly ShowcaseProject[] = [
     services: "PWA · MapLibre GL · Supabase\nCloudflare Workers · PostGIS",
     tone: "orange",
     kind: "Proyecto realizado",
-    image: { src: "/assets/projects/lapica.png", alt: "Mapa interactivo de LaPicá mostrando locales gastronómicos en Molina, Curicó y Talca con filtros y geolocalización", width: 1359, height: 937 },
+    image: { src: "/assets/projects/lapica.webp", alt: "Mapa interactivo de LaPicá mostrando locales gastronómicos en Molina, Curicó y Talca con filtros y geolocalización", width: 1359, height: 937 },
   },
 ];
