@@ -497,6 +497,54 @@
       "width": 40,
       "height": 40,
       "wordmark": false
+    },
+    {
+      "id": "python",
+      "name": "Python 3.14",
+      "src": "/brands/python.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "archipelago",
+      "name": "Archipelago",
+      "src": "/brands/archipelago.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "lua",
+      "name": "Lua 5.1",
+      "src": "/brands/lua.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "pytest",
+      "name": "pytest",
+      "src": "/brands/pytest.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "pyyaml",
+      "name": "PyYAML",
+      "src": "/brands/pyyaml.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
+    },
+    {
+      "id": "lupa",
+      "name": "Lupa",
+      "src": "/brands/lupa.svg",
+      "width": 40,
+      "height": 40,
+      "wordmark": false
     }
   ]
 }
