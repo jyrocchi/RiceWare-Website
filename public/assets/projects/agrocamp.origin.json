@@ -1,12 +1,12 @@
 {
-  "origin": "Captura del proyecto proporcionada por el usuario para mostrar en su portfolio",
-  "originalFile": "lapica.png",
+  "origin": "Captura del proyecto AgroCamp proporcionada por el usuario",
+  "originalFile": "AgroCamp.png",
   "originalDimensions": {
-    "width": 1359,
-    "height": 937
+    "width": 1672,
+    "height": 1286
   },
   "derivedAsset": "agrocamp.webp",
   "operation": "Conversión WebP, calidad 88, ancho máximo 1600 px, sin recorte ni ampliación",
-  "width": 1359,
-  "height": 937
+  "width": 1600,
+  "height": 1231
 }
