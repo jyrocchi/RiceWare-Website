@@ -1,0 +1,488 @@
+- generic [active] [ref=f3e1]:
+  - link "Saltar al contenido" [ref=f3e2] [cursor=pointer]:
+    - /url: "#contenido"
+  - banner [ref=f3e3]:
+    - generic [ref=f3e4]:
+      - link "RiceWare.AI — Inicio" [ref=f3e5] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f3e9]: RiceWare.AI
+      - navigation "Navegación principal" [ref=f3e10]:
+        - link "Inicio" [ref=f3e11] [cursor=pointer]:
+          - /url: /
+        - link "Nosotros" [ref=f3e12] [cursor=pointer]:
+          - /url: /#nosotros
+        - link "Servicios" [ref=f3e13] [cursor=pointer]:
+          - /url: /#servicios
+        - link "Proyectos" [ref=f3e14] [cursor=pointer]:
+          - /url: /#proyectos
+        - link "Contacto" [ref=f3e15] [cursor=pointer]:
+          - /url: /contacto
+      - link "Iniciar proyecto" [ref=f3e16] [cursor=pointer]:
+        - /url: /contacto
+  - main [ref=f3e20]:
+    - region "Soluciones web con IA, desde el levantamiento de requisitos" [ref=f3e21]:
+      - generic [ref=f3e22]:
+        - generic [ref=f3e23]:
+          - generic [ref=f3e24]: Molina, Región del Maule, Chile
+          - heading "Soluciones web con IA, desde el levantamiento de requisitos" [level=1] [ref=f3e28]:
+            - generic [ref=f3e29]: Soluciones web
+            - generic [ref=f3e30]: con IA, desde el
+            - generic [ref=f3e31]: levantamiento
+            - generic [ref=f3e32]:
+              - text: de
+              - emphasis [ref=f3e33]: requisitos
+          - paragraph [ref=f3e34]: Te acompañamos desde las primeras preguntas y el diseño hasta el desarrollo de tu solución web con IA.
+          - generic [ref=f3e35]:
+            - link "Explorar servicios" [ref=f3e36] [cursor=pointer]:
+              - /url: "#servicios"
+            - link "Solicitar diagnóstico" [ref=f3e40] [cursor=pointer]:
+              - /url: /contacto
+        - generic [aria-hidden] [ref=f3e44]:
+          - generic [ref=f3e45]: Ideas que se
+          - generic [ref=f3e46]: convierten en productos.
+          - strong [ref=f3e47]: Estrategia
+          - strong [ref=f3e48]: Diseño & desarrollo
+          - strong [ref=f3e49]: Inteligencia artificial
+        - generic [ref=f3e50]:
+          - generic [ref=f3e51]:
+            - heading "Claridad desde el inicio" [level=2] [ref=f3e57]
+            - paragraph [ref=f3e58]: Las preguntas correctas.
+          - generic [ref=f3e59]:
+            - heading "Menos retrabajo" [level=2] [ref=f3e64]
+            - paragraph [ref=f3e65]: Decisiones con contexto.
+          - generic [ref=f3e66]:
+            - heading "Alcance definido" [level=2] [ref=f3e70]
+            - paragraph [ref=f3e71]: Un objetivo compartido.
+        - generic [ref=f3e72]:
+          - generic [ref=f3e73]:
+            - generic [ref=f3e74]:
+              - generic [ref=f3e75]: RiceWare.AI
+              - generic [ref=f3e76]: 01 / 04
+            - generic [ref=f3e77]:
+              - heading "Requerimientos claros." [level=2] [ref=f3e79]: Requerimientosclaros.
+              - paragraph [ref=f3e80]: El comienzo de una buena solución.
+          - generic [ref=f3e81]:
+            - generic [ref=f3e82]: Hecho para tu negocio
+            - heading "Tu idea. Su propia solución." [level=2] [ref=f3e84]: Tu idea.Su propia solución.
+            - generic [ref=f3e85]:
+              - generic [ref=f3e86]: Web apps
+              - generic [ref=f3e91]: Diseño UX
+              - generic [ref=f3e97]: Integraciones
+              - generic [ref=f3e102]: IA aplicada
+            - link "Hablemos" [ref=f3e105] [cursor=pointer]:
+              - /url: /contacto
+        - link "Hay más por descubrir" [ref=f3e109] [cursor=pointer]:
+          - /url: "#nosotros"
+    - region "El stack detrás de nuestros proyectos" [ref=f3e113]:
+      - generic [ref=f3e114]:
+        - heading "El stack detrás de nuestros proyectos" [level=2] [ref=f3e115]
+        - paragraph [ref=f3e116]: Tecnologías para la web, aplicaciones nativas y herramientas de desarrollo.
+      - generic [ref=f3e117]:
+        - generic [ref=f3e119]:
+          - list "Tecnologías, fila 1" [ref=f3e120]:
+            - listitem [ref=f3e121]:
+              - img "HTML5" [ref=f3e122]
+              - generic [aria-hidden] [ref=f3e123]: HTML5
+            - listitem [ref=f3e124]:
+              - img "CSS3" [ref=f3e125]
+              - generic [aria-hidden] [ref=f3e126]: CSS3
+            - listitem [ref=f3e127]:
+              - img "JavaScript" [ref=f3e128]
+              - generic [aria-hidden] [ref=f3e129]: JavaScript
+            - listitem [ref=f3e130]:
+              - img "TypeScript" [ref=f3e131]
+              - generic [aria-hidden] [ref=f3e132]: TypeScript
+            - listitem [ref=f3e133]:
+              - img "React" [ref=f3e134]
+              - generic [aria-hidden] [ref=f3e135]: React
+            - listitem [ref=f3e136]:
+              - img "Next.js" [ref=f3e137]
+              - generic [aria-hidden] [ref=f3e138]: Next.js
+            - listitem [ref=f3e139]:
+              - img "Vite" [ref=f3e140]
+              - generic [aria-hidden] [ref=f3e141]: Vite
+            - listitem [ref=f3e142]:
+              - img "Tailwind CSS" [ref=f3e143]
+              - generic [aria-hidden] [ref=f3e144]: Tailwind CSS
+            - listitem [ref=f3e145]:
+              - img "Node.js" [ref=f3e146]
+              - generic [aria-hidden] [ref=f3e147]: Node.js
+            - listitem [ref=f3e148]:
+              - img "npm" [ref=f3e149]
+              - generic [aria-hidden] [ref=f3e150]: npm
+            - listitem [ref=f3e151]:
+              - img "Supabase" [ref=f3e152]
+              - generic [aria-hidden] [ref=f3e153]: Supabase
+            - listitem [ref=f3e154]:
+              - img "PostgreSQL / SQL" [ref=f3e155]
+              - generic [aria-hidden] [ref=f3e156]: PostgreSQL / SQL
+            - listitem [ref=f3e157]:
+              - img "PGlite" [ref=f3e158]
+            - listitem [ref=f3e159]:
+              - img "IndexedDB" [ref=f3e160]
+            - listitem [ref=f3e161]:
+              - img "PWA" [ref=f3e162]
+              - generic [aria-hidden] [ref=f3e163]: PWA
+            - listitem [ref=f3e164]:
+              - img "Cloudflare Pages" [ref=f3e165]
+              - generic [aria-hidden] [ref=f3e166]: Cloudflare Pages
+            - listitem [ref=f3e167]:
+              - img "Zod" [ref=f3e168]
+              - generic [aria-hidden] [ref=f3e169]: Zod
+            - listitem [ref=f3e170]:
+              - img "Radix UI" [ref=f3e171]
+              - generic [aria-hidden] [ref=f3e172]: Radix UI
+            - listitem [ref=f3e173]:
+              - img "shadcn/ui" [ref=f3e174]
+              - generic [aria-hidden] [ref=f3e175]: shadcn/ui
+            - listitem [ref=f3e176]:
+              - img "HeroUI" [ref=f3e177]
+              - generic [aria-hidden] [ref=f3e178]: HeroUI
+            - listitem [ref=f3e179]:
+              - img "Lucide" [ref=f3e180]
+              - generic [aria-hidden] [ref=f3e181]: Lucide
+            - listitem [ref=f3e182]:
+              - img "Sonner" [ref=f3e183]
+            - listitem [ref=f3e184]:
+              - img "Class Variance Authority" [ref=f3e185]
+            - listitem [ref=f3e186]:
+              - img "clsx" [ref=f3e187]
+            - listitem [ref=f3e188]:
+              - img "Tailwind Merge" [ref=f3e189]
+            - listitem [ref=f3e190]:
+              - img "Tailwind CSS Animate" [ref=f3e191]
+            - listitem [ref=f3e192]:
+              - img "idb-keyval" [ref=f3e193]
+            - listitem [ref=f3e194]:
+              - img "fflate" [ref=f3e195]
+            - listitem [ref=f3e196]:
+              - img "Sharp" [ref=f3e197]
+              - generic [aria-hidden] [ref=f3e198]: Sharp
+            - listitem [ref=f3e199]:
+              - img "Inter" [ref=f3e200]
+            - listitem [ref=f3e201]:
+              - img "PostCSS" [ref=f3e202]
+              - generic [aria-hidden] [ref=f3e203]: PostCSS
+            - listitem [ref=f3e204]:
+              - img "Autoprefixer" [ref=f3e205]
+              - generic [aria-hidden] [ref=f3e206]: Autoprefixer
+          - list [aria-hidden] [ref=f3e207]:
+            - listitem [ref=f3e208]:
+              - generic [aria-hidden] [ref=f3e209]: HTML5
+            - listitem [ref=f3e210]:
+              - generic [aria-hidden] [ref=f3e211]: CSS3
+            - listitem [ref=f3e212]:
+              - generic [aria-hidden] [ref=f3e213]: JavaScript
+            - listitem [ref=f3e214]:
+              - generic [aria-hidden] [ref=f3e215]: TypeScript
+            - listitem [ref=f3e216]:
+              - generic [aria-hidden] [ref=f3e217]: React
+            - listitem [ref=f3e218]:
+              - generic [aria-hidden] [ref=f3e219]: Next.js
+            - listitem [ref=f3e220]:
+              - generic [aria-hidden] [ref=f3e221]: Vite
+            - listitem [ref=f3e222]:
+              - generic [aria-hidden] [ref=f3e223]: Tailwind CSS
+            - listitem [ref=f3e224]:
+              - generic [aria-hidden] [ref=f3e225]: Node.js
+            - listitem [ref=f3e226]:
+              - generic [aria-hidden] [ref=f3e227]: npm
+            - listitem [ref=f3e228]:
+              - generic [aria-hidden] [ref=f3e229]: Supabase
+            - listitem [ref=f3e230]:
+              - generic [aria-hidden] [ref=f3e231]: PostgreSQL / SQL
+            - listitem [ref=f3e232]
+            - listitem [ref=f3e233]
+            - listitem [ref=f3e234]:
+              - generic [aria-hidden] [ref=f3e235]: PWA
+            - listitem [ref=f3e236]:
+              - generic [aria-hidden] [ref=f3e237]: Cloudflare Pages
+            - listitem [ref=f3e238]:
+              - generic [aria-hidden] [ref=f3e239]: Zod
+            - listitem [ref=f3e240]:
+              - generic [aria-hidden] [ref=f3e241]: Radix UI
+            - listitem [ref=f3e242]:
+              - generic [aria-hidden] [ref=f3e243]: shadcn/ui
+            - listitem [ref=f3e244]:
+              - generic [aria-hidden] [ref=f3e245]: HeroUI
+            - listitem [ref=f3e246]:
+              - generic [aria-hidden] [ref=f3e247]: Lucide
+            - listitem [ref=f3e248]
+            - listitem [ref=f3e249]
+            - listitem [ref=f3e250]
+            - listitem [ref=f3e251]
+            - listitem [ref=f3e252]
+            - listitem [ref=f3e253]
+            - listitem [ref=f3e254]
+            - listitem [ref=f3e255]:
+              - generic [aria-hidden] [ref=f3e256]: Sharp
+            - listitem [ref=f3e257]
+            - listitem [ref=f3e258]:
+              - generic [aria-hidden] [ref=f3e259]: PostCSS
+            - listitem [ref=f3e260]:
+              - generic [aria-hidden] [ref=f3e261]: Autoprefixer
+        - generic [ref=f3e263]:
+          - list "Tecnologías, fila 2" [ref=f3e264]:
+            - listitem [ref=f3e265]:
+              - img "C#" [ref=f3e266]
+              - generic [aria-hidden] [ref=f3e267]: C#
+            - listitem [ref=f3e268]:
+              - img ".NET 8" [ref=f3e269]
+              - generic [aria-hidden] [ref=f3e270]: .NET 8
+            - listitem [ref=f3e271]:
+              - img "Windows Forms" [ref=f3e272]
+            - listitem [ref=f3e273]:
+              - img "C" [ref=f3e274]
+              - generic [aria-hidden] [ref=f3e275]: C
+            - listitem [ref=f3e276]:
+              - img "C++" [ref=f3e277]
+              - generic [aria-hidden] [ref=f3e278]: C++
+            - listitem [ref=f3e279]:
+              - img "Kotlin" [ref=f3e280]
+              - generic [aria-hidden] [ref=f3e281]: Kotlin
+            - listitem [ref=f3e282]:
+              - img "Android" [ref=f3e283]
+              - generic [aria-hidden] [ref=f3e284]: Android
+            - listitem [ref=f3e285]:
+              - img "AndroidX" [ref=f3e286]
+            - listitem [ref=f3e287]:
+              - img "CameraX" [ref=f3e288]
+            - listitem [ref=f3e289]:
+              - img "Kotlin Coroutines" [ref=f3e290]
+            - listitem [ref=f3e291]:
+              - img "Material Design" [ref=f3e292]
+              - generic [aria-hidden] [ref=f3e293]: Material Design
+            - listitem [ref=f3e294]:
+              - img "Java / JVM 17" [ref=f3e295]
+              - generic [aria-hidden] [ref=f3e296]: Java / JVM 17
+            - listitem [ref=f3e297]:
+              - img "Groovy" [ref=f3e298]
+              - generic [aria-hidden] [ref=f3e299]: Groovy
+            - listitem [ref=f3e300]:
+              - img "Gradle" [ref=f3e301]
+              - generic [aria-hidden] [ref=f3e302]: Gradle
+            - listitem [ref=f3e303]:
+              - img "Electron" [ref=f3e304]
+              - generic [aria-hidden] [ref=f3e305]: Electron
+            - listitem [ref=f3e306]:
+              - img "electron-builder" [ref=f3e307]
+              - generic [aria-hidden] [ref=f3e308]: electron-builder
+            - listitem [ref=f3e309]:
+              - img "FFmpeg" [ref=f3e310]
+              - generic [aria-hidden] [ref=f3e311]: FFmpeg
+            - listitem [ref=f3e312]:
+              - img "Koffi" [ref=f3e313]
+            - listitem [ref=f3e314]:
+              - img "jpeg-js" [ref=f3e315]
+            - listitem [ref=f3e316]:
+              - img "NDI (opcional)" [ref=f3e317]
+              - generic [aria-hidden] [ref=f3e318]: NDI (opcional)
+            - listitem [ref=f3e319]:
+              - img "DirectShow" [ref=f3e320]
+            - listitem [ref=f3e321]:
+              - img "NAudio" [ref=f3e322]
+            - listitem [ref=f3e323]:
+              - img "Opus / Concentus" [ref=f3e324]
+            - listitem [ref=f3e325]:
+              - img "Python" [ref=f3e326]
+              - generic [aria-hidden] [ref=f3e327]: Python
+            - listitem [ref=f3e328]:
+              - img "Pillow" [ref=f3e329]
+            - listitem [ref=f3e330]:
+              - img "Git" [ref=f3e331]
+              - generic [aria-hidden] [ref=f3e332]: Git
+            - listitem [ref=f3e333]:
+              - img "Playwright" [ref=f3e334]
+              - generic [aria-hidden] [ref=f3e335]: Playwright
+            - listitem [ref=f3e336]:
+              - img "Axe-core" [ref=f3e337]
+            - listitem [ref=f3e338]:
+              - img "ESLint" [ref=f3e339]
+              - generic [aria-hidden] [ref=f3e340]: ESLint
+            - listitem [ref=f3e341]:
+              - img "JUnit" [ref=f3e342]
+              - generic [aria-hidden] [ref=f3e343]: JUnit
+          - list [aria-hidden] [ref=f3e344]:
+            - listitem [ref=f3e345]:
+              - generic [aria-hidden] [ref=f3e346]: C#
+            - listitem [ref=f3e347]:
+              - generic [aria-hidden] [ref=f3e348]: .NET 8
+            - listitem [ref=f3e349]
+            - listitem [ref=f3e350]:
+              - generic [aria-hidden] [ref=f3e351]: C
+            - listitem [ref=f3e352]:
+              - generic [aria-hidden] [ref=f3e353]: C++
+            - listitem [ref=f3e354]:
+              - generic [aria-hidden] [ref=f3e355]: Kotlin
+            - listitem [ref=f3e356]:
+              - generic [aria-hidden] [ref=f3e357]: Android
+            - listitem [ref=f3e358]
+            - listitem [ref=f3e359]
+            - listitem [ref=f3e360]
+            - listitem [ref=f3e361]:
+              - generic [aria-hidden] [ref=f3e362]: Material Design
+            - listitem [ref=f3e363]:
+              - generic [aria-hidden] [ref=f3e364]: Java / JVM 17
+            - listitem [ref=f3e365]:
+              - generic [aria-hidden] [ref=f3e366]: Groovy
+            - listitem [ref=f3e367]:
+              - generic [aria-hidden] [ref=f3e368]: Gradle
+            - listitem [ref=f3e369]:
+              - generic [aria-hidden] [ref=f3e370]: Electron
+            - listitem [ref=f3e371]:
+              - generic [aria-hidden] [ref=f3e372]: electron-builder
+            - listitem [ref=f3e373]:
+              - generic [aria-hidden] [ref=f3e374]: FFmpeg
+            - listitem [ref=f3e375]
+            - listitem [ref=f3e376]
+            - listitem [ref=f3e377]:
+              - generic [aria-hidden] [ref=f3e378]: NDI (opcional)
+            - listitem [ref=f3e379]
+            - listitem [ref=f3e380]
+            - listitem [ref=f3e381]
+            - listitem [ref=f3e382]:
+              - generic [aria-hidden] [ref=f3e383]: Python
+            - listitem [ref=f3e384]
+            - listitem [ref=f3e385]:
+              - generic [aria-hidden] [ref=f3e386]: Git
+            - listitem [ref=f3e387]:
+              - generic [aria-hidden] [ref=f3e388]: Playwright
+            - listitem [ref=f3e389]
+            - listitem [ref=f3e390]:
+              - generic [aria-hidden] [ref=f3e391]: ESLint
+            - listitem [ref=f3e392]:
+              - generic [aria-hidden] [ref=f3e393]: JUnit
+    - region "Sobre RiceWare.AI" [ref=f3e394]:
+      - heading "Diseñamos soluciones web, aplicaciones nativas e integraciones con IA, partiendo de requisitos bien definidos para crear experiencias que aporten valor real." [level=2] [ref=f3e395]
+    - region "Tu proyecto empieza con buenas preguntas." [ref=f3e396]:
+      - generic [ref=f3e397]:
+        - heading "Tu proyecto empieza con buenas preguntas." [level=2] [ref=f3e398]: Tu proyecto empiezacon buenas preguntas.
+        - link "Definir mi proyecto" [ref=f3e399] [cursor=pointer]:
+          - /url: /contacto
+        - generic [aria-hidden] [ref=f3e403]:
+          - generic [ref=f3e404]: Tu idea
+          - generic [ref=f3e406]: RiceWare.AI
+          - generic [ref=f3e411]: Tu solución
+      - generic [ref=f3e412]:
+        - heading "Entendemos el problema. Después escribimos el código." [level=3] [ref=f3e419]: Entendemos el problema.Después escribimos el código.
+        - paragraph [ref=f3e420]: Escuchamos lo que necesitas, identificamos las prioridades y conectamos cada decisión de diseño con un objetivo de tu negocio.
+        - link "Así trabajamos" [ref=f3e421] [cursor=pointer]:
+          - /url: "#proceso"
+    - region "Soluciones web de principio a fin." [ref=f3e425]:
+      - generic [ref=f3e426]:
+        - heading "Soluciones web de principio a fin." [level=2] [ref=f3e427]: Soluciones webde principio a fin.
+        - paragraph [ref=f3e428]: Unimos estrategia, diseño y desarrollo.Con tus requisitos como punto de partida.
+        - generic [ref=f3e430]: De la idea a lo que sigue.
+        - link "Cuéntanos tu proyecto" [ref=f3e436] [cursor=pointer]:
+          - /url: /contacto
+      - generic [ref=f3e440]:
+        - generic [ref=f3e441]:
+          - heading [level=3] [ref=f3e442]:
+            - button "Estrategia, requisitos y solución con IA /01" [expanded] [ref=f3e443] [cursor=pointer]:
+              - generic [ref=f3e444]: Estrategia, requisitos y solución con IA
+              - generic [ref=f3e445]: /01
+          - region "Estrategia, requisitos y solución con IA /01" [ref=f3e446]:
+            - paragraph [ref=f3e447]: Convertimos las necesidades de tu negocio en un alcance claro, una arquitectura y un plan de desarrollo.
+            - generic [ref=f3e448]:
+              - generic [ref=f3e449]: Descubrimiento
+              - generic [ref=f3e450]: Arquitectura
+              - generic [ref=f3e451]: Prototipo
+              - generic [ref=f3e452]: Desarrollo
+        - heading [level=3] [ref=f3e457]:
+          - button "Diseño UI/UX /02" [ref=f3e458] [cursor=pointer]:
+            - generic [ref=f3e459]: Diseño UI/UX
+            - generic [ref=f3e460]: /02
+        - heading [level=3] [ref=f3e462]:
+          - button "Desarrollo web /03" [ref=f3e463] [cursor=pointer]:
+            - generic [ref=f3e464]: Desarrollo web
+            - generic [ref=f3e465]: /03
+        - heading [level=3] [ref=f3e467]:
+          - button "Integraciones e IA /04" [ref=f3e468] [cursor=pointer]:
+            - generic [ref=f3e469]: Integraciones e IA
+            - generic [ref=f3e470]: /04
+    - region "Una idea clara. Un proceso compartido." [ref=f3e471]:
+      - generic [ref=f3e472]:
+        - heading "Una idea clara. Un proceso compartido." [level=2] [ref=f3e473]: Una idea clara.Un proceso compartido.
+        - paragraph [ref=f3e474]: Antes de construir, nos aseguramosde estar resolviendo lo correcto.
+      - list [ref=f3e475]:
+        - listitem [ref=f3e476]:
+          - generic [ref=f3e477]: "01"
+          - heading "Cuéntanos" [level=3] [ref=f3e481]
+          - paragraph [ref=f3e482]: Tu idea, tu negocio y lo que quieres conseguir. Empezamos por escucharte.
+        - listitem [ref=f3e483]:
+          - generic [ref=f3e484]: "02"
+          - heading "Profundizamos" [level=3] [ref=f3e488]
+          - paragraph [ref=f3e489]: Exploramos usuarios, funcionalidades y las herramientas que ya utilizas.
+        - listitem [ref=f3e490]:
+          - generic [ref=f3e491]: "03"
+          - heading "Definimos" [level=3] [ref=f3e495]
+          - paragraph [ref=f3e496]: Organizamos requisitos, prioridades y alcance en una base compartida.
+        - listitem [ref=f3e497]:
+          - generic [ref=f3e498]: "04"
+          - heading "Proponemos" [level=3] [ref=f3e502]
+          - paragraph [ref=f3e503]: Trazamos una solución y los siguientes pasos, con el contexto sobre la mesa.
+    - region "De los requisitos a proyectos reales." [ref=f3e504]:
+      - generic [ref=f3e505]:
+        - heading "De los requisitos a proyectos reales." [level=2] [ref=f3e506]: De los requisitosa proyectos reales.
+        - paragraph [ref=f3e507]: Aplicaciones web y nativas, con su propio enfoque.Explora los proyectos y un concepto de interfaz.
+      - region "Portfolio de proyectos" [ref=f3e508]:
+        - 'group "1 de 3: AgroCamp" [ref=f3e509]':
+          - generic [ref=f3e510]:
+            - generic [ref=f3e511]: Proyecto realizado / 001
+            - heading [level=3] [ref=f3e512]:
+              - text: Tu campo,
+              - generic [ref=f3e513]: en una sola vista.
+            - paragraph [ref=f3e514]: Una aplicación para administrar campos, coordinar equipos y registrar labores, con seguimiento de etapas y reportes desde el panel de gestión.
+            - link "Crear algo así" [ref=f3e515] [cursor=pointer]:
+              - /url: /contacto
+          - img "Panel de AgroCamp con el estado de los campos, etapas de cultivo y últimos registros de labores" [ref=f3e520]
+        - generic [ref=f3e521]:
+          - generic [ref=f3e522]:
+            - group "Seleccionar proyecto" [ref=f3e523]:
+              - button "Mostrar AgroCamp" [pressed] [ref=f3e524] [cursor=pointer]
+              - button "Mostrar JyroCam" [ref=f3e526] [cursor=pointer]
+              - button "Mostrar RiceSpace" [ref=f3e528] [cursor=pointer]
+            - heading "AgroCamp Gestión agrícola en terreno" [level=3] [ref=f3e530]: AgroCampGestión agrícola en terreno
+          - generic [ref=f3e531]:
+            - text: Enfoque
+            - paragraph [ref=f3e532]: Gestión agrícola y seguimiento de labores en terreno
+          - generic [ref=f3e533]:
+            - text: Servicios
+            - paragraph [ref=f3e534]: Diseño UI/UX · Aplicación web PWA Supabase · Roles y reportes
+          - generic [ref=f3e535]:
+            - generic [ref=f3e536]: 01 / 03
+            - generic [ref=f3e537]:
+              - button "Pausar rotación de proyectos" [ref=f3e538] [cursor=pointer]
+              - button "Proyecto anterior" [ref=f3e542] [cursor=pointer]
+              - button "Proyecto siguiente" [ref=f3e545] [cursor=pointer]
+        - status [ref=f3e550]: AgroCamp. Proyecto realizado. Proyecto 1 de 3.
+    - region "Tu próximo sitio web comienza con una idea clara." [ref=f3e551]:
+      - heading "Tu próximo sitio web comienza con una idea clara." [level=2] [ref=f3e557]: Tu próximo sitio webcomienza conuna idea clara.
+      - generic [ref=f3e558]:
+        - paragraph [ref=f3e559]: Trae tus preguntas.Démosle forma al proyecto.
+        - link "Definir mi proyecto" [ref=f3e560] [cursor=pointer]:
+          - /url: /contacto
+  - contentinfo [ref=f3e564]:
+    - generic [ref=f3e565]:
+      - link "RiceWare.AI — Inicio" [ref=f3e566] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f3e570]: RiceWare.AI
+      - paragraph [ref=f3e571]: Entender primero.Construir con propósito.
+      - navigation "Navegación del pie" [ref=f3e572]:
+        - link "Servicios" [ref=f3e573] [cursor=pointer]:
+          - /url: /#servicios
+        - link "Proceso" [ref=f3e574] [cursor=pointer]:
+          - /url: /#proceso
+        - link "Proyectos" [ref=f3e575] [cursor=pointer]:
+          - /url: /#proyectos
+        - link "Contacto" [ref=f3e576] [cursor=pointer]:
+          - /url: /contacto
+    - generic [ref=f3e577]:
+      - generic [ref=f3e578]: © 2026 RiceWare.AI
+      - generic [ref=f3e579]:
+        - group [ref=f3e580]:
+          - generic "Privacidad" [ref=f3e581] [cursor=pointer]
+        - group [ref=f3e582]:
+          - generic "Información del sitio" [ref=f3e583] [cursor=pointer]
+      - generic [ref=f3e584]: Diseño, código y buenas preguntas.
+  - alert [ref=f3e586]

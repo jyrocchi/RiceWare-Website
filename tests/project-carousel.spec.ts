@@ -55,12 +55,14 @@ test("proyectos: navegación manual, teclado, enfoque y servicios de cada aplica
   await expect(carousel).toHaveAttribute("data-project", "ricespace");
   await expect(carousel.locator(".project-stage")).toContainText("Concepto de interfaz");
   await page.keyboard.press("ArrowRight");
-  await expect(carousel).toHaveAttribute("data-project", "agrocamp");
+  await expect(carousel).toHaveAttribute("data-project", "lapica");
+  await expect(carousel).toHaveAttribute("data-tone", "orange");
+  await expect(carousel).toContainText("Descubrimiento gastronómico");
   await page.keyboard.press("ArrowLeft");
   await expect(carousel).toHaveAttribute("data-project", "ricespace");
   await carousel.getByRole("button", { name: "Mostrar AgroCamp" }).click();
   await expect(carousel).toHaveAttribute("data-project", "agrocamp");
-  await expect(carousel.getByRole("status")).toContainText("Proyecto 1 de 3");
+  await expect(carousel.getByRole("status")).toContainText("Proyecto 1 de 4");
   await carousel.getByRole("link", { name: "Crear algo así" }).click();
   await expect(page).toHaveURL(/\/contacto$/);
 });

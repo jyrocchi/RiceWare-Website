@@ -1,0 +1,405 @@
+- generic [active] [ref=e1]:
+  - main:
+    - generic [ref=e2]:
+      - navigation "Menu bar" [ref=e3]:
+        - menubar [ref=e4]:
+          - menuitem "File" [ref=e5]
+          - menuitem "Edit" [ref=e6]
+          - menuitem "View" [ref=e7]
+          - menuitem "Tools" [ref=e8]
+        - generic [ref=e9]:
+          - button "Mute sounds" [ref=e10]
+          - button "Switch to dark theme" [ref=e15]
+          - button "3D" [ref=e18]
+          - button "Copy hello@matthisgarnier.com" [ref=e24]
+          - link "LinkedIn" [ref=e30] [cursor=pointer]:
+            - /url: https://www.linkedin.com/in/matthisgarnier/
+          - link "X (Twitter)" [ref=e33] [cursor=pointer]:
+            - /url: https://x.com/matthisgarnr
+          - 'button "Local times: New York 11:28, Los Angeles 08:28, Paris 17:28, Tulum 11:28" [ref=e37]':
+            - generic [ref=e39]:
+              - generic [ref=e40]:
+                - generic [ref=e41]: NYC
+                - time [ref=e42]: 11:28
+              - generic [ref=e43]:
+                - generic [ref=e44]: LA
+                - time [ref=e45]: 08:28
+              - generic [ref=e46]:
+                - generic [ref=e47]: PAR
+                - time [ref=e48]: 17:28
+              - generic [ref=e49]:
+                - generic [ref=e50]: TUL
+                - time [ref=e51]: 11:28
+              - generic [ref=e52]:
+                - generic [ref=e53]: NYC
+                - time [ref=e54]: 11:28
+              - generic [ref=e55]:
+                - generic [ref=e56]: LA
+                - time [ref=e57]: 08:28
+              - generic [ref=e58]:
+                - generic [ref=e59]: PAR
+                - time [ref=e60]: 17:28
+              - generic [ref=e61]:
+                - generic [ref=e62]: TUL
+                - time [ref=e63]: 11:28
+      - generic [ref=e65]:
+        - generic [ref=e66]:
+          - region "Matthis Garnier" [ref=e67]:
+            - generic [ref=e68]:
+              - button "Move me.md" [ref=e69]:
+                - generic [ref=e73]: me.md
+              - button "Close me.md" [ref=e75]
+            - generic [ref=e79]:
+              - paragraph [ref=e80]: fait main
+              - heading "Matthis Garnier" [level=1] [ref=e84]:
+                - generic [ref=e85]: Matthis
+                - generic [ref=e86]: Garnier
+              - paragraph [ref=e89]: Head of Creative Engineering at Polymarket
+            - button "Resize me.md" [ref=e90]
+          - region "story" [ref=e95]:
+            - generic [ref=e96]:
+              - button "Move story" [ref=e97]:
+                - generic [ref=e101]: story
+              - button "Close story" [ref=e103]
+            - list [ref=e108]:
+              - listitem [ref=e109]:
+                - button "2017 · cohem" [ref=e110]
+              - listitem [ref=e115]:
+                - button "2021 · finsweet" [ref=e116]
+              - listitem [ref=e121]:
+                - button "2023 · clubrare" [ref=e122]
+              - listitem [ref=e127]:
+                - button "2023 · svz" [ref=e128]
+              - listitem [ref=e133]:
+                - button "2024 · hours" [ref=e134]
+              - listitem [ref=e139]:
+                - button "2026 · polymarket" [ref=e140]
+              - listitem [ref=e145]:
+                - button "questions.mov" [ref=e146]
+              - listitem [ref=e153]:
+                - button "posters" [ref=e154]
+              - listitem [ref=e159]:
+                - button "close.mov" [ref=e160]
+            - generic [ref=e167]: 9 objects
+            - button "Resize story" [ref=e169]
+        - generic [ref=e175]:
+          - region "2017, Cohem" [ref=e176]:
+            - generic [ref=e177]:
+              - button "Move 2017 · cohem" [ref=e178]:
+                - generic [ref=e182]: 2017 · cohem
+              - button "Close 2017 · cohem" [ref=e184]
+            - generic [ref=e188]:
+              - paragraph [ref=e189]:
+                - img "2017" [ref=e190]
+              - generic [ref=e192]:
+                - paragraph [ref=e193]: Cohem Founder
+                - paragraph [ref=e194]: "Founded Cohem, a creative and consulting studio for small and mid-sized businesses: marketing, design and custom development."
+            - button "Resize 2017 · cohem" [ref=e195]
+          - region "2021, Finsweet" [ref=e200]:
+            - generic [ref=e201]:
+              - button "Move 2021 · finsweet" [ref=e202]:
+                - generic [ref=e206]: 2021 · finsweet
+              - button "Close 2021 · finsweet" [ref=e208]
+            - generic [ref=e212]:
+              - paragraph [ref=e213]:
+                - img "2021" [ref=e214]
+              - generic [ref=e216]:
+                - paragraph [ref=e217]:
+                  - link "Finsweet" [ref=e219] [cursor=pointer]:
+                    - /url: https://finsweet.com
+                  - text: Multidisciplinary Designer
+                - paragraph [ref=e220]: Brand and product designer at Finsweet, which builds tools and products for Webflow.
+            - button "Resize 2021 · finsweet" [ref=e221]
+          - region "Companies Finsweet worked with" [ref=e226]:
+            - generic [ref=e227]:
+              - button "Move finsweet clients" [ref=e228]:
+                - generic [ref=e232]: finsweet clients
+              - button "Close finsweet clients" [ref=e234]
+            - list "Companies" [ref=e239]:
+              - listitem [ref=e240]:
+                - link "Wized" [ref=e241] [cursor=pointer]:
+                  - /url: https://www.wized.com
+              - listitem [ref=e243]:
+                - link "Dropbox" [ref=e244] [cursor=pointer]:
+                  - /url: https://www.dropbox.com
+              - listitem [ref=e246]:
+                - link "GitHub" [ref=e247] [cursor=pointer]:
+                  - /url: https://github.com
+              - listitem [ref=e249]:
+                - link "Webflow" [ref=e250] [cursor=pointer]:
+                  - /url: https://webflow.com
+            - generic [ref=e252]: 4 objects
+            - button "Resize finsweet clients" [ref=e254]
+          - region "2023, Clubrare" [ref=e259]:
+            - generic [ref=e260]:
+              - button "Move 2023 · clubrare" [ref=e261]:
+                - generic [ref=e265]: 2023 · clubrare
+              - button "Close 2023 · clubrare" [ref=e267]
+            - generic [ref=e271]:
+              - paragraph [ref=e272]:
+                - img "2023" [ref=e273]
+              - generic [ref=e275]:
+                - paragraph [ref=e276]:
+                  - link "Clubrare" [ref=e278] [cursor=pointer]:
+                    - /url: https://clubrare.xyz
+                  - text: Web3 Lead Product Designer
+                - paragraph [ref=e279]: Lead product designer and creative director for Clubrare, a web3 platform for curated collectible NFTs.
+            - button "Resize 2023 · clubrare" [ref=e280]
+          - region "2023, SVZ" [ref=e285]:
+            - generic [ref=e286]:
+              - button "Move 2023 · svz" [ref=e287]:
+                - generic [ref=e291]: 2023 · svz
+              - button "Close 2023 · svz" [ref=e293]
+            - generic [ref=e297]:
+              - paragraph [ref=e298]:
+                - img "2023" [ref=e299]
+              - generic [ref=e301]:
+                - paragraph [ref=e302]:
+                  - link "SVZ" [ref=e304] [cursor=pointer]:
+                    - /url: https://svz.io
+                  - text: Design Director
+                - paragraph [ref=e305]: Design director at SVZ, a Webflow Enterprise agency working with enterprises and startups.
+            - button "Resize 2023 · svz" [ref=e306]
+          - region "Companies SVZ worked with" [ref=e311]:
+            - generic [ref=e312]:
+              - button "Move svz clients" [ref=e313]:
+                - generic [ref=e317]: svz clients
+              - button "Close svz clients" [ref=e319]
+            - list "Companies" [ref=e324]:
+              - listitem [ref=e325]:
+                - link "Toyota" [ref=e326] [cursor=pointer]:
+                  - /url: https://www.toyota.com
+              - listitem [ref=e328]:
+                - link "Square" [ref=e329] [cursor=pointer]:
+                  - /url: https://squareup.com
+              - listitem [ref=e331]:
+                - link "Patreon" [ref=e332] [cursor=pointer]:
+                  - /url: https://www.patreon.com
+              - listitem [ref=e334]:
+                - link "Retool" [ref=e335] [cursor=pointer]:
+                  - /url: https://retool.com
+              - listitem [ref=e337]:
+                - link "Vanta" [ref=e338] [cursor=pointer]:
+                  - /url: https://www.vanta.com
+              - listitem [ref=e340]:
+                - link "Algolia" [ref=e341] [cursor=pointer]:
+                  - /url: https://www.algolia.com
+            - generic [ref=e343]: 6 objects
+            - button "Resize svz clients" [ref=e345]
+          - region "2024, Hours Global" [ref=e350]:
+            - generic [ref=e351]:
+              - button "Move 2024 · hours" [ref=e352]:
+                - generic [ref=e356]: 2024 · hours
+              - button "Close 2024 · hours" [ref=e358]
+            - generic [ref=e362]:
+              - paragraph [ref=e363]:
+                - img "2024" [ref=e364]
+              - generic [ref=e366]:
+                - paragraph [ref=e367]:
+                  - link "Hours Global" [ref=e369] [cursor=pointer]:
+                    - /url: https://hours.global
+                  - text: Design Director
+                - paragraph [ref=e370]: Design director at Hours Global, a creative agency. Acquired by Polymarket.
+            - button "Resize 2024 · hours" [ref=e371]
+          - region "Companies Hours Global worked with" [ref=e376]:
+            - generic [ref=e377]:
+              - button "Move hours clients" [ref=e378]:
+                - generic [ref=e382]: hours clients
+              - button "Close hours clients" [ref=e384]
+            - list "Companies" [ref=e389]:
+              - listitem [ref=e390]:
+                - link "LA Fitness" [ref=e391] [cursor=pointer]:
+                  - /url: https://www.lafitness.com
+              - listitem [ref=e393]:
+                - link "Beast (MrBeast)" [ref=e394] [cursor=pointer]:
+                  - /url: https://www.mrbeast.com
+              - listitem [ref=e396]:
+                - link "Red Bull" [ref=e397] [cursor=pointer]:
+                  - /url: https://www.redbull.com
+              - listitem [ref=e399]:
+                - link "Polymarket" [ref=e400] [cursor=pointer]:
+                  - /url: https://polymarket.com
+            - generic [ref=e402]: 4 objects
+            - button "Resize hours clients" [ref=e404]
+          - region "2026, Polymarket" [ref=e409]:
+            - generic [ref=e410]:
+              - button "Move 2026 · polymarket" [ref=e411]:
+                - generic [ref=e415]: 2026 · polymarket
+              - button "Close 2026 · polymarket" [ref=e417]
+            - generic [ref=e421]:
+              - paragraph [ref=e422]:
+                - img "2026" [ref=e423]
+              - generic [ref=e425]:
+                - paragraph [ref=e426]:
+                  - link "Polymarket" [ref=e428] [cursor=pointer]:
+                    - /url: https://polymarket.com
+                  - text: Head of Creative Engineering
+                - paragraph [ref=e429]: "Leads creative engineering at Polymarket, the prediction market platform: the systems, tools and code behind its brand and performance creative. On the App Store, Polymarket reached #1 in Finance and #4 among all free apps."
+            - button "Resize 2026 · polymarket" [ref=e430]
+          - region "Questions Are Everything" [ref=e435]:
+            - generic [ref=e436]:
+              - button "Move questions.mov" [ref=e437]:
+                - generic [ref=e443]: questions.mov
+              - button "Close questions.mov" [ref=e445]
+            - generic "Questions Are Everything" [ref=e450]
+            - generic [ref=e451]:
+              - generic [ref=e452]: Questions Are Everything
+              - generic [ref=e453]: Polymarket · 2026
+            - button "Resize questions.mov" [ref=e454]
+          - region "polymarket.txt" [ref=e459]:
+            - generic [ref=e460]:
+              - button "Move polymarket.txt" [ref=e461]:
+                - generic [ref=e465]: polymarket.txt
+              - button "Close polymarket.txt" [ref=e467]
+            - generic [ref=e471]:
+              - heading "Building for an information market." [level=2] [ref=e472]
+              - paragraph [ref=e473]: "I lead creative engineering at Polymarket: the systems, tools and code behind how we bring prediction markets to people. Campaign sites, creative tools, emails and live market-data visuals."
+            - button "Resize polymarket.txt" [ref=e474]
+        - generic [ref=e480]:
+          - region "Posters" [ref=e481]:
+            - generic [ref=e482]:
+              - button "Move posters" [ref=e483]:
+                - generic [ref=e487]: posters
+              - button "Close posters" [ref=e489]
+            - region "Posters" [ref=e494]:
+              - paragraph [ref=e495]: Drag to explore. Tab to a poster and press Enter to open its gallery.
+              - generic [ref=e496]:
+                - list [ref=e497]:
+                  - listitem [ref=e498]:
+                    - 'button "Open poster: Two purple beaded hands wiring a small machine on a pink board, on yellow"':
+                      - img "Two purple beaded hands wiring a small machine on a pink board, on yellow"
+                  - listitem [ref=e499]:
+                    - 'button "Open poster: Poster, La tête la première: a figure diving head first through rows of type in yellow, blue and pink, a red spray stroke above"':
+                      - 'img "Poster, La tête la première: a figure diving head first through rows of type in yellow, blue and pink, a red spray stroke above"'
+                  - listitem [ref=e500]:
+                    - 'button "Open poster: A cenote seen from inside: a swimmer under a yellow sun, walls painted in flowers"':
+                      - 'img "A cenote seen from inside: a swimmer under a yellow sun, walls painted in flowers"'
+                  - listitem [ref=e501]:
+                    - 'button "Open poster: Poster, Fait main: a silhouette filled with porcelain swirls in yellow and blue under rows of FAIT MAIN type, a red spray stroke below"':
+                      - 'img "Poster, Fait main: a silhouette filled with porcelain swirls in yellow and blue under rows of FAIT MAIN type, a red spray stroke below"'
+                  - listitem [ref=e502]:
+                    - 'button "Open poster: A jaguar''s head in red and blue beadwork over a circuit board and melting ice"':
+                      - img "A jaguar's head in red and blue beadwork over a circuit board and melting ice"
+                  - listitem [ref=e503]:
+                    - 'button "Open poster: Poster: the Opéra at night, 1903, in blue and yellow under bands of OPÉRA DE PARIS type, a red spray stroke above"':
+                      - 'img "Poster: the Opéra at night, 1903, in blue and yellow under bands of OPÉRA DE PARIS type, a red spray stroke above"'
+                  - listitem [ref=e504]:
+                    - 'button "Open poster: Liquid mercury pouring onto blue and white Delft tiles"':
+                      - img "Liquid mercury pouring onto blue and white Delft tiles"
+                  - listitem [ref=e505]:
+                    - 'button "Open poster: Poster, La primera lluvia: a black toad in the rain inside yellow rings, a red spray stroke at the foot"':
+                      - 'img "Poster, La primera lluvia: a black toad in the rain inside yellow rings, a red spray stroke at the foot"'
+                  - listitem [ref=e506]:
+                    - 'button "Open poster: A jaguar watching over beaded tape machines packed in ice"':
+                      - img "A jaguar watching over beaded tape machines packed in ice"
+                  - listitem [ref=e507]:
+                    - 'button "Open poster: A seated figure in meditation under a starry sky, smoke rising"':
+                      - img "A seated figure in meditation under a starry sky, smoke rising"
+                  - listitem [ref=e508]:
+                    - 'button "Open poster: A jaguar resting on beaded cooling fans and ice"':
+                      - img "A jaguar resting on beaded cooling fans and ice"
+                  - listitem [ref=e509]:
+                    - 'button "Open poster: Two beaded hands building a small machine, on cobalt"':
+                      - img "Two beaded hands building a small machine, on cobalt"
+                  - listitem [ref=e510]:
+                    - 'button "Open poster: A black toad in the first rain, in a painted field of blue"':
+                      - img "A black toad in the first rain, in a painted field of blue"
+                - list [aria-hidden] [ref=e511]:
+                  - listitem [ref=e512]
+                  - listitem [ref=e513]
+                  - listitem [ref=e514]
+                  - listitem [ref=e515]
+                  - listitem [ref=e516]
+                  - listitem [ref=e517]
+                  - listitem [ref=e518]
+                  - listitem [ref=e519]
+                  - listitem [ref=e520]
+                  - listitem [ref=e521]
+                  - listitem [ref=e522]
+                  - listitem [ref=e523]
+                  - listitem [ref=e524]
+            - generic [ref=e525]:
+              - generic [ref=e526]: Drag to explore. Select a poster to open.
+              - generic [ref=e527]: 13 objects
+            - button "Resize posters" [ref=e528]
+          - region "posters.txt" [ref=e533]:
+            - generic [ref=e534]:
+              - button "Move posters.txt" [ref=e535]:
+                - generic [ref=e539]: posters.txt
+              - button "Close posters.txt" [ref=e541]
+            - generic [ref=e545]:
+              - heading "Posters" [level=2] [ref=e546]
+              - paragraph [ref=e547]: Matthis Garnier 2026
+            - button "Resize posters.txt" [ref=e548]
+          - region "The close" [ref=e553]:
+            - generic [ref=e554]:
+              - button "Move close.mov" [ref=e555]:
+                - generic [ref=e561]: close.mov
+              - button "Close close.mov" [ref=e563]
+            - generic [ref=e569]:
+              - paragraph [ref=e570]:
+                - text: You’ve only seen the surface.
+                - generic [ref=e571]: Tu n’as vu que la surface.
+                - generic [ref=e572]: Solo has visto la superficie.
+              - generic [ref=e574]:
+                - generic [ref=e575]: You’ve
+                - generic [ref=e578]: only
+                - generic [ref=e581]: seen
+                - generic [ref=e584]: the
+                - generic [ref=e587]: surface.
+            - button "Resize close.mov" [ref=e590]
+        - button "Close the story" [ref=e595] [cursor=pointer]
+      - generic [aria-hidden] [ref=e601]:
+        - generic: MG®
+      - region "Matthis Garnier" [ref=e602]:
+        - generic [ref=e603]:
+          - generic [ref=e604]: me.md
+          - button "Read the story" [ref=e610]
+        - generic [ref=e616]:
+          - paragraph [ref=e617]: Head of Creative Engineering · Polymarket
+          - heading "Matthis Garnier" [level=1] [ref=e619]
+          - paragraph [ref=e620]: "Ten years of making things with my hands: brand, web, product, experiments. Now at Polymarket, the world's largest prediction market."
+          - generic [ref=e621]:
+            - generic [ref=e622]:
+              - link "Copy email address" [ref=e623] [cursor=pointer]:
+                - /url: mailto:hello@matthisgarnier.com
+              - link "LinkedIn" [ref=e630] [cursor=pointer]:
+                - /url: https://www.linkedin.com/in/matthisgarnier/
+              - link "X" [ref=e633] [cursor=pointer]:
+                - /url: https://x.com/matthisgarnr
+            - button "Read the story" [ref=e636] [cursor=pointer]
+      - navigation "Shortcuts" [ref=e637]:
+        - button "the feed" [ref=e638]
+        - button "on tape" [ref=e641]
+        - button "pitball" [ref=e644]
+        - button "the button" [ref=e647]
+        - button "nfl week 1" [ref=e650]
+        - button "choose your voice" [ref=e653]
+        - button "email composer" [ref=e656]
+        - button "posters" [ref=e659]
+      - button "start" [ref=e664]
+    - region "Experiments" [ref=e670]:
+      - heading "Experiments" [level=2] [ref=e671]
+      - list [ref=e672]:
+        - listitem [ref=e673]:
+          - heading "the button" [level=3] [ref=e674]
+          - paragraph [ref=e675]: "THE BUTTON ran alongside Questions Are Everything and put each question under your finger. Two keys set flush in a white wall: press one, it sinks into the wall, it clicks, your side lights up."
+        - listitem [ref=e676]:
+          - heading "pitball" [level=3] [ref=e677]
+          - paragraph [ref=e678]: "Odds are hard to feel as numbers. Pitball makes them physical: each side of Bitcoin's 15-minute Up or Down fills with coins to its chance, and when a side falls, its trapdoor opens. You read it at a glance, like a crowd. Here it runs on a simulated price."
+        - listitem [ref=e679]:
+          - heading "questions are everything, on tape" [level=3] [ref=e680]
+          - paragraph [ref=e681]: "Questions Are Everything, Polymarket's World Cup film: Rick Rubin opens it, Future and Peso Pluma star. Tape one is the film; two and three are the campaign site and the spot builder we made for it."
+        - listitem [ref=e682]:
+          - heading "the feed" [level=3] [ref=e683]
+          - paragraph [ref=e684]: The posts I saved and mine with a picture, as an endless grid on a 1991 five-inch set. Turn BRIGHT, ZOOM and BAND, push POWER, roll the green wheel or drag the glass; tap the glass to dive into the grid. Each image opens its post.
+        - listitem [ref=e685]:
+          - heading "nfl week 1 2k26" [level=3] [ref=e686]
+          - paragraph [ref=e687]: "A free pick'em for NFL Week 1: call all sixteen games, then follow your card. It keeps your score, marks every pick and charts each game's win chance as it swung. Scores here are the game's demo data."
+        - listitem [ref=e688]:
+          - heading "choose your voice" [level=3] [ref=e689]
+          - paragraph [ref=e690]: Questions Are Everything let anyone make a video of their own to post. Picking the voice is a swipe, and with sound on you hear each one as it lands.
+        - listitem [ref=e691]:
+          - heading "email composer" [level=3] [ref=e692]
+          - paragraph [ref=e693]: "Email tools are trash, so emails are trash. We built our own: stack real product blocks (markets, matchups, offers) and it exports production email, light and dark."
+  - alert [ref=e694]

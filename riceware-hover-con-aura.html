@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RiceWare.AI — Vista previa de Text Scramble + Cursor Aura</title>
+<style>
+  :root{color-scheme:dark;--bg:#09090b;--bg2:#111114;--fg:#f5f5f5;--red:#ff3048;--muted:#9e9ea4;--border:rgba(255,255,255,.11)}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#050506;color:var(--fg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit}
+  .shell{max-width:1390px;margin:auto;padding:26px 20px 38px}
+  .preview-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:13px;font-size:12px;color:#aba9ad}
+  .meta{display:flex;align-items:center;gap:9px;letter-spacing:.05em}
+  .lamp{width:7px;height:7px;background:#ff3048;border-radius:50%;box-shadow:0 0 15px #ff3048}
+  .legend{display:flex;align-items:center;gap:13px;white-space:nowrap}
+  .red-swatch,.white-swatch{display:inline-block;width:7px;height:7px;border-radius:50%;vertical-align:middle;margin:0 4px 0 7px}
+  .red-swatch{background:#ff3048}.white-swatch{background:#f5f5f5}
+  .window{overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#09090b;border-radius:12px;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+  .browser{height:35px;background:#19191d;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:7px;padding:0 17px;position:relative}
+  .browser i{width:7px;height:7px;border-radius:50%;background:#56545b}
+  .browser i:first-child{background:#ac3c48}.browser i:nth-child(2){background:#9f7951}.browser i:nth-child(3){background:#647f61}
+  .address{position:absolute;left:50%;transform:translateX(-50%);font-size:10px;color:#8d8b94;font-weight:500;letter-spacing:.07em}
+  .site{position:relative;overflow:hidden;min-height:600px;background:radial-gradient(ellipse 70% 100% at 78% 38%,rgba(115,7,20,.19),transparent 65%),#080809}
+  .site:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.024) 1px,transparent 1px);background-size:70px 70px;mask-image:linear-gradient(95deg,transparent 5%,#000 96%)}
+  .site:after{content:"";position:absolute;width:520px;height:520px;right:-150px;top:52px;border-radius:50%;border:1px solid rgba(255,48,72,.08);box-shadow:0 0 100px 36px rgba(255,48,72,.055);pointer-events:none}
+  nav{height:78px;position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 5.3%;border-bottom:1px solid rgba(255,255,255,.1)}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:760;letter-spacing:-.6px;font-size:19px;flex-shrink:0}
+  .brand-mark{width:25px;height:25px;position:relative;transform:rotate(-8deg);border:2px solid var(--red);border-radius:6px;box-shadow:inset 0 0 10px rgba(255,48,72,.14),0 0 13px rgba(255,48,72,.19)}
+  .brand-mark:before,.brand-mark:after{content:"";position:absolute;background:var(--red);height:2px;width:14px;left:4px;top:9px;transform:rotate(45deg)}
+  .brand-mark:after{transform:rotate(-45deg)}
+  .brand .ai{color:var(--red)}
+  .navlinks{display:flex;align-items:center;gap:clamp(11px,2.15vw,31px);font-size:12px;font-weight:600;color:#dfdfe2}
+  .navlink{display:inline-flex;align-items:center;min-height:36px}
+  .nav-cta{font-size:11px;text-transform:uppercase;letter-spacing:.08em;border:1px solid rgba(255,48,72,.65);border-radius:3px;padding:14px 15px;color:var(--red);font-weight:740;white-space:nowrap;background:rgba(255,48,72,.035)}
+  .hero{position:relative;z-index:1;display:grid;grid-template-columns:1.13fr .87fr;min-height:495px;padding:53px 5.3% 50px;align-items:center}
+  .hero-copy{position:relative;z-index:2;max-width:660px}
+  .eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.22em;color:#a9a6af;display:flex;align-items:center;gap:10px;margin-bottom:26px}
+  .eyebrow:before{content:"";width:20px;height:1px;background:var(--red)}
+  h1{font-size:clamp(39px,5.25vw,75px);font-weight:680;letter-spacing:-.067em;line-height:1.065;margin:0 0 26px;max-width:730px}
+  .headline-line{display:block;white-space:nowrap}
+  .headline-line.red{color:var(--red)}
+  .lead{font-size:14px;line-height:1.7;max-width:465px;color:#aeacb4;margin:0 0 32px}
+  .buttons{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+  .primary{display:inline-flex;align-items:center;gap:18px;background:#ed253f;border:1px solid #ff4157;color:#fff;border-radius:3px;padding:16px 20px;font-size:12px;font-weight:730;box-shadow:0 8px 33px rgba(238,37,63,.17)}
+  .primary:hover{background:#b5102b}
+  .primary .arrow{font-size:17px;line-height:0}
+  .secondary{display:inline-flex;align-items:center;gap:8px;color:#f5f5f5;font-size:12px;font-weight:640}
+  .secondary .arrow{color:var(--red)}
+  .jelly{position:absolute;width:min(59%,690px);height:490px;right:-4%;top:29px;pointer-events:none;opacity:.82;filter:drop-shadow(0 0 36px rgba(239,17,41,.12));transform:rotate(-9deg)}
+  .jelly img{position:relative;z-index:2;width:100%;height:100%;object-fit:contain;object-position:50% 50%;mask-image:radial-gradient(ellipse 75% 64% at 56% 47%,#000 54%,transparent 99%)}
+  .jelly-svg{position:absolute;inset:0;width:100%;height:100%;opacity:.85;pointer-events:none}
+  .orb-fallback{position:absolute;width:62%;height:70%;right:13%;top:5%;z-index:-1;border-radius:46% 54% 56% 44%;background:radial-gradient(circle at 55% 45%,rgba(236,37,62,.23),rgba(99,0,14,.08) 50%,transparent 70%);filter:blur(35px)}
+  .hero-index{position:absolute;right:6%;bottom:24px;display:flex;gap:16px;align-items:center;font-size:11px;color:#b8b5bc;letter-spacing:.15em}
+  .hero-index b{color:var(--red);font-weight:600}.hero-index:before{content:"";display:block;width:45px;height:1px;background:#ff3048}
+  .strip{position:relative;z-index:2;border-top:1px solid var(--border);border-bottom:1px solid var(--border);min-height:50px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:13px 5.3%;background:#0b0a0e}
+  .strip strong{font-size:11px;letter-spacing:.045em;font-weight:600}
+  .chips{display:flex;align-items:center;gap:20px;color:#aaa8b2;font-size:10px;letter-spacing:.05em;text-transform:uppercase}
+  .chips span:before{content:"+";color:var(--red);padding-right:8px}
+  .services{position:relative;padding:35px 5.3% 42px;background:#0c0c0f;display:grid;grid-template-columns:1.22fr 1fr 1fr 1fr;gap:15px;align-items:start}
+  .service-intro small{font-size:10px;letter-spacing:.17em;color:var(--red);text-transform:uppercase;font-weight:700}
+  .service-intro h2{font-size:22px;line-height:1.15;margin:11px 0;font-weight:660;letter-spacing:-.035em;max-width:240px}
+  .service{border-left:1px solid rgba(255,255,255,.13);padding:1px 0 5px 16px;min-height:96px}
+  .service small{font-size:10px;color:#8b8790;letter-spacing:.12em}
+  .service h3{font-size:15px;font-weight:660;letter-spacing:-.025em;margin:15px 0 8px}
+  .service p{color:#86858c;font-size:11px;line-height:1.55;margin:0}
+  .scramble{position:relative;display:inline-block;vertical-align:baseline;cursor:pointer;max-width:100%;text-decoration:none;transition:color .22s ease,text-shadow .25s ease}
+  .scramble::before{content:attr(data-original);visibility:hidden;white-space:pre;display:block;height:0;overflow:hidden}
+  .scramble .scramble-visible{display:inline-block;white-space:pre}
+  .scramble:hover,.scramble:focus-visible,.scramble.is-hovered{color:var(--red)!important;text-shadow:0 0 18px rgba(255,48,72,.22)}
+  .scramble[data-base="red"]:hover,.scramble[data-base="red"]:focus-visible,.scramble[data-base="red"].is-hovered{color:#fff!important;text-shadow:0 0 15px rgba(255,255,255,.18)}
+  .scramble:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+  .scramble[data-base="red"]{color:var(--red)}
+  .scramble[data-base="white"]{color:inherit}
+  .nav-cta .scramble{color:var(--red)}.nav-cta .scramble.is-hovered{color:#fff}
+  .primary .scramble{color:#fff}.primary .scramble.is-hovered{color:var(--red)!important;text-shadow:none}
+  .primary:has(.scramble.is-hovered){background:#fff;border-color:#fff}
+  .notes{color:#818088;font-size:11px;line-height:1.6;margin:14px 4px 0;display:flex;justify-content:space-between;gap:10px}
+  .notes b{color:#cfccd2;font-weight:600}
+  @media(max-width:980px){.navlinks{gap:13px}.navlink{font-size:11px}.hero{min-height:455px}.jelly{right:-11%;width:66%;opacity:.55}h1{font-size:clamp(36px,5.2vw,62px)}}
+  @media(max-width:780px){.shell{padding:10px}.preview-toolbar{font-size:10px}.navlinks{display:none}nav{height:65px}.hero{grid-template-columns:1fr;min-height:560px;padding-top:78px;align-items:start}.hero-copy{max-width:100%}h1{font-size:clamp(37px,7vw,57px)}.jelly{right:-25%;width:95%;opacity:.39;top:68px}.strip{align-items:flex-start;flex-direction:column}.services{grid-template-columns:1fr 1fr}.service-intro{grid-column:span 2}.chips{flex-wrap:wrap;gap:12px}.legend{display:none}}
+  @media(max-width:460px){.nav-cta{padding:11px}.hero{min-height:535px;padding-top:66px}.headline-line{white-space:normal}h1{font-size:clamp(31px,8.2vw,40px)}.jelly{top:100px;right:-36%;width:130%}.lead{font-size:13px}.services{grid-template-columns:1fr}.service-intro{grid-column:1}.service{min-height:72px}.chips span:nth-child(3){display:none}.notes{display:block}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+  /* Cursor aura: separate layer, independent from Text Scramble. */
+  .rw-cursor-aura{color:#ff3048;position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:0;transition:opacity .2s ease,color .22s ease;mix-blend-mode:screen}
+  .rw-cursor-aura.is-visible{opacity:1}
+  .rw-cursor-aura.is-white{color:#f5f5f5}
+  .rw-aura-ring,.rw-aura-halo,.rw-aura-trail{position:fixed;left:0;top:0;pointer-events:none;will-change:transform}
+  .rw-aura-ring{z-index:3}.rw-aura-halo{z-index:2}.rw-aura-trail{z-index:1}
+  .rw-aura-ring i{display:block;width:60px;height:60px;border:1.1px solid color-mix(in srgb,currentColor 77%,transparent);border-radius:50%;opacity:.55;transform:scale(.85);box-shadow:0 0 19px color-mix(in srgb,currentColor 38%,transparent),inset 0 0 20px color-mix(in srgb,currentColor 11%,transparent);transition:transform .3s cubic-bezier(.2,.7,.2,1.1),opacity .24s ease}
+  .rw-aura-ring i:after{content:"";position:absolute;width:4px;height:4px;background:currentColor;border-radius:50%;top:1px;left:28px;box-shadow:0 0 8px currentColor;opacity:.55}
+  .rw-aura-halo i{display:block;width:235px;height:235px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,currentColor 34%,transparent) 0%,color-mix(in srgb,currentColor 14%,transparent) 28%,transparent 69%);filter:blur(11px);opacity:.7;transform:scale(.88);transition:transform .3s ease,opacity .3s ease}
+  .rw-aura-trail i{display:block;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,currentColor 24%,transparent),transparent 65%);filter:blur(18px);opacity:.58}
+  .rw-cursor-aura.is-active .rw-aura-ring i{opacity:1;transform:scale(1.3)}
+  .rw-cursor-aura.is-active .rw-aura-halo i{opacity:1;transform:scale(1.2)}
+  .rw-cursor-aura.is-subtle .rw-aura-halo i{opacity:.35;transform:scale(.7)}
+  .rw-cursor-aura.is-subtle .rw-aura-trail i{opacity:.20}
+  .rw-cursor-aura.is-subtle .rw-aura-ring i{opacity:.48;transform:scale(.78)}
+  .aura-control{display:inline-flex;align-items:center;gap:7px;background:#19191e;border:1px solid rgba(255,48,72,.4);padding:7px 10px;border-radius:4px;white-space:nowrap;color:#eeecef;font-size:11px;cursor:pointer}
+  .aura-control b{display:inline-flex;width:6px;height:6px;background:#ff3048;border-radius:50%;box-shadow:0 0 10px #ff3048}
+  .aura-control[aria-pressed="false"]{color:#888;border-color:#49434a}.aura-control[aria-pressed="false"] b{background:#777;box-shadow:none}
+  .aura-control:focus-visible{outline:2px solid #fff;outline-offset:3px}
+  .toolbar-right{display:flex;align-items:center;gap:12px}
+  @media(max-width:760px){.toolbar-right{gap:6px}.aura-control{font-size:10px;padding:6px}.aura-mode{display:none}}
+  @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce){.rw-cursor-aura{display:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="preview-toolbar"><div class="meta"><span class="lamp"></span> PROTOTIPO · RICEWARE.AI · AURA + SCRAMBLE</div><div class="toolbar-right"><button class="aura-control" id="aura-toggle" type="button" aria-pressed="true"><b></b>Aura: activa</button><button class="aura-control aura-mode" id="aura-mode" type="button">Modo: cinematográfico</button><div class="legend">HOVER / FOCUS <span class="white-swatch"></span> blanco → rojo <span class="red-swatch"></span> rojo → blanco</div></div></div>
+  <div class="window">
+    <div class="browser"><i></i><i></i><i></i><span class="address">usdkfm.party / preview-hover</span></div>
+    <main class="site">
+      <nav aria-label="Navegación de demostración">
+        <a class="brand" href="#inicio" aria-label="RiceWare.AI — Inicio"><span class="brand-mark" aria-hidden="true"></span><span>RiceWare<span class="ai">.AI</span></span></a>
+        <div class="navlinks">
+          <a class="navlink" href="#inicio"><span class="scramble" data-base="white"><span class="scramble-visible">Inicio</span></span></a>
+          <a class="navlink" href="#servicios"><span class="scramble" data-base="white"><span class="scramble-visible">Nosotros</span></span></a>
+          <a class="navlink" href="#servicios"><span class="scramble" data-base="white"><span class="scramble-visible">Servicios</span></span></a>
+          <a class="navlink" href="#servicios"><span class="scramble" data-base="white"><span class="scramble-visible">Proyectos</span></span></a>
+          <a class="navlink" href="#contacto"><span class="scramble" data-base="white"><span class="scramble-visible">Contacto</span></span></a>
+        </div>
+        <a class="nav-cta" href="#contacto"><span class="scramble" data-base="red"><span class="scramble-visible">Iniciar proyecto</span></span></a>
+      </nav>
+      <section class="hero" id="inicio">
+        <div class="jelly" aria-hidden="true"><div class="orb-fallback"></div><svg class="jelly-svg" viewBox="0 0 680 490" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="bell" cx="0" cy="0" r="1" gradientTransform="translate(475 128) rotate(90) scale(113 145)" gradientUnits="userSpaceOnUse"><stop stop-color="#ff3444" stop-opacity=".5"/><stop offset=".52" stop-color="#d00d23" stop-opacity=".46"/><stop offset="1" stop-color="#4b0712" stop-opacity=".05"/></radialGradient><linearGradient id="strand" x1="540" y1="190" x2="80" y2="420" gradientUnits="userSpaceOnUse"><stop stop-color="#ff3e50" stop-opacity=".6"/><stop offset="1" stop-color="#b70028" stop-opacity="0"/></linearGradient><filter id="jglow" x="-40%" y="-60%" width="180%" height="230%"><feGaussianBlur stdDeviation="10"/></filter></defs><path d="M355 183C354 91 413 58 483 65C552 68 604 116 592 193C528 210 410 209 355 183Z" fill="url(#bell)"/><path d="M355 183C354 91 413 58 483 65C552 68 604 116 592 193" stroke="#fd3446" stroke-width="5" stroke-opacity=".75" filter="url(#jglow)"/><path d="M355 183C354 91 413 58 483 65C552 68 604 116 592 193C528 210 410 209 355 183Z" stroke="#ea1e36" stroke-width="1.6" stroke-opacity=".8"/><path d="M357 182C401 205 454 213 591 190" stroke="#ff5260" stroke-width="3" stroke-opacity=".57"/><path d="M391 116C434 132 481 167 484 205M444 74C451 128 477 164 483 204M511 76C509 131 515 166 537 201" stroke="#f33145" stroke-opacity=".38"/><g stroke="url(#strand)" stroke-linecap="round"><path d="M372 195C287 235 306 319 89 394" stroke-width="1.7"/><path d="M402 207C329 246 330 339 39 422" stroke-width="1.2"/><path d="M420 209C353 296 283 345 96 418" stroke-width="1"/><path d="M448 216C416 296 271 393 158 460" stroke-width="1.9"/><path d="M472 217C454 286 327 335 218 437" stroke-width="1.4"/><path d="M489 212C486 279 390 377 250 451" stroke-width="2"/><path d="M523 209C501 281 470 350 330 430" stroke-width="1"/><path d="M548 207C563 269 486 359 409 421" stroke-width="1.7"/><path d="M570 202C596 291 527 319 486 382" stroke-width="1.2"/><path d="M385 199C335 275 228 284 115 361" stroke-width=".9"/><path d="M531 205C520 311 381 351 323 478" stroke-width="1"/></g></svg><img src="https://usdkfm.party/assets/medusa-roja-poster.webp" alt="" /></div>
+        <div class="hero-copy">
+          <div class="eyebrow">MOLINA, REGIÓN DEL MAULE · CHILE</div>
+          <h1>
+            <span class="headline-line"><span class="scramble" data-base="white"><span class="scramble-visible">Soluciones web</span></span></span>
+            <span class="headline-line red"><span class="scramble" data-base="red"><span class="scramble-visible">con IA, desde el</span></span></span>
+            <span class="headline-line"><span class="scramble" data-base="white"><span class="scramble-visible">levantamiento de</span></span></span>
+            <span class="headline-line"><span class="scramble" data-base="white"><span class="scramble-visible">requisitos.</span></span></span>
+          </h1>
+          <p class="lead">Te acompañamos desde las primeras preguntas y el diseño hasta el desarrollo de tu solución web con IA.</p>
+          <div class="buttons">
+            <a class="primary" href="#servicios"><span class="scramble" data-base="white"><span class="scramble-visible">Explorar servicios</span></span><span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="secondary" href="#contacto"><span class="scramble" data-base="white"><span class="scramble-visible">Solicitar diagnóstico</span></span><span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="hero-index"><b>01</b> / 04</div>
+      </section>
+      <section class="strip" id="contacto"><strong>Ideas que se convierten en productos.</strong><div class="chips"><span>Estrategia</span><span>Diseño &amp; desarrollo</span><span>Inteligencia artificial</span></div></section>
+      <section class="services" id="servicios">
+        <div class="service-intro"><small>01 / VALOR</small><h2>Claridad desde el inicio.</h2></div>
+        <div class="service"><small>01 — REQUISITOS</small><h3><span class="scramble" data-base="white"><span class="scramble-visible">Claridad desde el inicio</span></span></h3><p>Las preguntas correctas.</p></div>
+        <div class="service"><small>02 — PROCESO</small><h3><span class="scramble" data-base="white"><span class="scramble-visible">Menos retrabajo</span></span></h3><p>Decisiones con contexto.</p></div>
+        <div class="service"><small>03 — RESULTADO</small><h3><span class="scramble" data-base="white"><span class="scramble-visible">Alcance definido</span></span></h3><p>Un objetivo compartido.</p></div>
+      </section>
+    </main>
+  </div>
+  <div class="notes"><span><b>Prueba:</b> mueve el mouse por el sitio y pasa sobre los textos rojos y blancos; usa los controles de arriba para alternar la intensidad.</span><span>El halo invierte su color al detectar letras rojas · El puntero y el texto son efectos independientes.</span></div>
+</div>
+<script>
+(() => {
+  const POOL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&';
+  const duration = 460;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.scramble').forEach(element => {
+    const visual = element.querySelector('.scramble-visible');
+    const original = visual.textContent;
+    const glyphs = Array.from(original);
+    element.dataset.original = original;
+    visual.setAttribute('aria-hidden', 'true');
+    // Keep the original, stable phrase available to assistive tech.
+    // When nested in a link, assign the accessible label to the link itself.
+    const accessible = element.closest('a, button') || element;
+    if (!accessible.hasAttribute('aria-label')) accessible.setAttribute('aria-label', original);
+    let raf = 0;
+    function play() {
+      cancelAnimationFrame(raf);
+      element.classList.add('is-hovered');
+      if (reducedMotion.matches) { visual.textContent = original; return; }
+      const start = performance.now();
+      const step = now => {
+        const progress = Math.min(1, (now - start) / duration);
+        visual.textContent = glyphs.map((ch, index) => {
+          if (!/[\p{L}\p{N}]/u.test(ch)) return ch;
+          const settle = .12 + .82 * (index / Math.max(1, glyphs.length - 1));
+          return progress >= settle ? ch : POOL[(Math.random() * POOL.length) | 0];
+        }).join('');
+        if (progress < 1) raf = requestAnimationFrame(step);
+        else { visual.textContent = original; raf = 0; }
+      };
+      raf = requestAnimationFrame(step);
+    }
+    function reset() {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      visual.textContent = original;
+      element.classList.remove('is-hovered');
+    }
+    element.addEventListener('pointerenter', play);
+    element.addEventListener('pointerleave', reset);
+    const parentInteractive = element.closest('a, button');
+    (parentInteractive || element).addEventListener('focus', play);
+    (parentInteractive || element).addEventListener('blur', reset);
+  });
+})();
+</script>
+
+<script>
+(() => {
+  const site = document.querySelector('.site');
+  const aura = document.createElement('div');
+  aura.className = 'rw-cursor-aura';
+  aura.setAttribute('aria-hidden','true');
+  aura.innerHTML = '<div class="rw-aura-trail"><i></i></div><div class="rw-aura-halo"><i></i></div><div class="rw-aura-ring"><i></i></div>';
+  document.body.appendChild(aura);
+
+  const ring = aura.querySelector('.rw-aura-ring');
+  const halo = aura.querySelector('.rw-aura-halo');
+  const trail = aura.querySelector('.rw-aura-trail');
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const toggle = document.getElementById('aura-toggle');
+  const mode = document.getElementById('aura-mode');
+  let enabled = true, subtle = false, frame = 0, initialized = false;
+  const target = {x:0,y:0}, ringPos = {x:0,y:0}, haloPos = {x:0,y:0}, trailPos = {x:0,y:0};
+  const place = (el,x,y) => { el.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%)`; };
+
+  function tick(){
+    let unsettled = false;
+    for(const [pos,element,ease] of [[ringPos,ring,.31],[haloPos,halo,.17],[trailPos,trail,.085]]){
+      pos.x += (target.x-pos.x)*ease;
+      pos.y += (target.y-pos.y)*ease;
+      if(Math.abs(pos.x-target.x)+Math.abs(pos.y-target.y) > .5) unsettled=true;
+      place(element,pos.x,pos.y);
+    }
+    frame = unsettled ? requestAnimationFrame(tick) : 0;
+  }
+  function mouseMove(event){
+    if(!enabled || !fine.matches || reduced.matches || event.pointerType!=='mouse') return;
+    if(!(event.target instanceof Element) || !site.contains(event.target)) {
+      aura.classList.remove('is-visible');return;
+    }
+    target.x=event.clientX; target.y=event.clientY;
+    if(!initialized){
+      initialized=true;
+      for(const pos of [ringPos,haloPos,trailPos]){pos.x=target.x;pos.y=target.y;}
+      place(ring,target.x,target.y);place(halo,target.x,target.y);place(trail,target.x,target.y);
+    }
+    const el=event.target;
+    const scramble=el.closest('.scramble');
+    const interactive=el.closest('a,button,.scramble');
+    aura.classList.toggle('is-active',!!interactive);
+    aura.classList.toggle('is-white',scramble?.dataset.base==='red');
+    aura.classList.add('is-visible');
+    if(!frame) frame=requestAnimationFrame(tick);
+  }
+  document.addEventListener('pointermove', mouseMove, {passive:true});
+  window.addEventListener('blur',()=>aura.classList.remove('is-visible'));
+  toggle.addEventListener('click',()=>{
+    enabled=!enabled;
+    toggle.setAttribute('aria-pressed',String(enabled));
+    toggle.innerHTML=`<b></b>Aura: ${enabled?'activa':'apagada'}`;
+    if(!enabled) aura.classList.remove('is-visible');
+  });
+  mode.addEventListener('click',()=>{
+    subtle=!subtle;
+    aura.classList.toggle('is-subtle',subtle);
+    mode.textContent=`Modo: ${subtle?'sutil':'cinematográfico'}`;
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+/* Mount <CursorAura /> once, high in your root layout. Never intercepts clicks. */
+.rw-cursor-aura {
+  --rw-aura-red: #ff3048;
+  color: var(--rw-aura-red);
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  opacity: 0;
+  overflow: visible;
+  isolation: isolate;
+  transition: opacity 220ms ease, color 240ms ease;
+  mix-blend-mode: screen;
+}
+.rw-cursor-aura--visible { opacity: 1; }
+.rw-cursor-aura--white { color: #f5f5f5; }
+.rw-cursor-aura__ring,
+.rw-cursor-aura__halo,
+.rw-cursor-aura__trail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.rw-cursor-aura__ring { z-index: 3; }
+.rw-cursor-aura__ring i {
+  display: block;
+  width: 56px;
+  height: 56px;
+  border: 1px solid color-mix(in srgb, currentColor 70%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 16px color-mix(in srgb, currentColor 34%, transparent),
+              inset 0 0 20px color-mix(in srgb, currentColor 10%, transparent);
+  opacity: .54;
+  transform: scale(.86);
+  transition: transform 280ms cubic-bezier(.2, .75, .25, 1.2), opacity 220ms ease;
+}
+.rw-cursor-aura__halo i {
+  display: block;
+  width: 224px;
+  height: 224px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    color-mix(in srgb, currentColor 32%, transparent) 0%,
+    color-mix(in srgb, currentColor 12%, transparent) 27%,
+    transparent 68%);
+  filter: blur(12px);
+  opacity: .61;
+  transform: scale(.88);
+  transition: transform 350ms ease, opacity 350ms ease;
+}
+.rw-cursor-aura__trail i {
+  display: block;
+  width: 136px;
+  height: 136px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    color-mix(in srgb, currentColor 20%, transparent), transparent 65%);
+  filter: blur(20px);
+  opacity: .54;
+}
+.rw-cursor-aura--active .rw-cursor-aura__ring i { opacity: 1; transform: scale(1.17); }
+.rw-cursor-aura--active .rw-cursor-aura__halo i { opacity: .96; transform: scale(1.13); }
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .rw-cursor-aura { display: none !important; }
+}

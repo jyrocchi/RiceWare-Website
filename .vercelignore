@@ -1,0 +1,37 @@
+# OpenCode/agent tooling and local codebase indexes are not part of the website.
+.agents/
+.opencode/
+.serena/
+.codebase-memory/
+.impeccable/
+.taste-skill/
+.playwright-mcp/
+
+# Development-only files, references and test output.
+tests/
+test-results/
+referencias/
+docs/
+CONTEXTO_OPENCODE.md
+PRODUCT.md
+DESIGN.md
+design-tokens.json
+skills-lock.json
+opencode.json
+PROMPT-OPENCODE-AHA-TRANSITION-V2.md
+Scarlet_Medusa_Contexto_OpenCode.zip
+aha-transition-hd-opencode.zip
+aha_cards_assets.zip
+cartotas/
+medusa_roja_animada_1080p_30fps.mp4
+Medusa carmesí en el vacío negro.webp
+
+# Local dependencies and generated build output.
+node_modules/
+.next/
+out/
+dist/
+coverage/
+
+# Local environment files must be configured in Vercel instead.
+.env*

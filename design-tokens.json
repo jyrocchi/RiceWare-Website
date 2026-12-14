@@ -1,0 +1,13 @@
+{
+  "project": "Scarlet.AI — Medusa",
+  "colors": {
+    "background": "#050506", "backgroundAlt": "#090709", "surface": "#161517",
+    "surfaceRaised": "#212022", "wine": "#24090D", "border": "#403033",
+    "scarlet": "#F02C24", "scarletBright": "#FF3B32", "scarletDark": "#B31618",
+    "text": "#F5F4F3", "textMuted": "#B5ADB0", "textSubtle": "#8B8588"
+  },
+  "fonts": {"headings": "Inter or Geist Sans", "body": "Inter", "micro": "IBM Plex Mono"},
+  "layout": {"maxWidth": "1440px", "desktopContainerPadding": "56px", "tabletPadding": "32px", "mobilePadding": "20px", "heroMinimumHeight": "760px", "navHeight": "64px"},
+  "shape": {"cards": "18px", "buttons": "999px", "pills": "999px"},
+  "animation": {"heroFloat": "10s ease-in-out infinite", "cardReveal": "500ms ease-out", "ctaHover": "180ms ease-out"}
+}

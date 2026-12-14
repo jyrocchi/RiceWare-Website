@@ -1,0 +1,42 @@
+:root {
+  --rw-scramble-red: #ff3048;
+  --rw-scramble-white: #f5f5f5;
+}
+
+.rw-scramble--white {
+  --rw-scramble-base: var(--rw-scramble-white);
+  --rw-scramble-hover: var(--rw-scramble-red);
+}
+.rw-scramble--red {
+  --rw-scramble-base: var(--rw-scramble-red);
+  --rw-scramble-hover: var(--rw-scramble-white);
+}
+.rw-scramble {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: baseline;
+  color: var(--rw-scramble-base);
+  cursor: pointer;
+  transition: color 220ms ease, text-shadow 220ms ease;
+}
+/* Invisible original text reserves its exact layout width. */
+.rw-scramble::before {
+  content: attr(data-original);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  white-space: pre;
+}
+.rw-scramble__visible { display: inline-block; white-space: pre; }
+.rw-scramble:hover,
+.rw-scramble:focus-visible,
+.rw-scramble.rw-scramble--active {
+  color: var(--rw-scramble-hover);
+  text-shadow: 0 0 16px color-mix(in srgb, var(--rw-scramble-hover) 24%, transparent);
+}
+.rw-scramble:focus-visible { outline: 2px solid var(--rw-scramble-red); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .rw-scramble { transition: none; }
+}

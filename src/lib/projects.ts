@@ -6,7 +6,7 @@ export type ShowcaseProject = {
   description: string;
   focus: string;
   services: string;
-  tone: "green" | "sky" | "scarlet";
+  tone: "green" | "sky" | "scarlet" | "orange";
   kind: "Proyecto realizado" | "Concepto de interfaz";
   image?: { src: string; alt: string; width: number; height: number };
 };
@@ -22,7 +22,7 @@ export const showcaseProjects: readonly ShowcaseProject[] = [
     services: "Diseño UI/UX · Aplicación web PWA\nSupabase · Roles y reportes",
     tone: "green",
     kind: "Proyecto realizado",
-    image: { src: "/assets/projects/agrocamp.webp", alt: "Panel de AgroCamp con el estado de los campos, etapas de cultivo y últimos registros de labores", width: 1600, height: 900 },
+    image: { src: "/assets/projects/agrocamp.webp", alt: "Panel de AgroCamp con el estado de los campos, etapas de cultivo y últimos registros de labores", width: 1600, height: 1231 },
   },
   {
     id: "jyrocam",
@@ -34,7 +34,7 @@ export const showcaseProjects: readonly ShowcaseProject[] = [
     services: "App Android · App de escritorio\nStreaming · Cámara virtual · NDI opcional",
     tone: "sky",
     kind: "Proyecto realizado",
-    image: { src: "/assets/projects/jyrocam.webp", alt: "Aplicación de escritorio JyroCam mostrando video recibido desde Android y sus controles de grabación y cámara virtual", width: 1444, height: 1089 },
+    image: { src: "/assets/projects/jyrocam.webp", alt: "Aplicación de escritorio JyroCam mostrando video recibido desde Android y sus controles de grabación y cámara virtual", width: 1252, height: 944 },
   },
   {
     id: "ricespace",
@@ -46,5 +46,17 @@ export const showcaseProjects: readonly ShowcaseProject[] = [
     services: "Diseño UI/UX · Web app\nIntegraciones e IA",
     tone: "scarlet",
     kind: "Concepto de interfaz",
+  },
+  {
+    id: "lapica",
+    name: "LaPicá",
+    subtitle: "El hambre tiene mapa",
+    title: ["Tu barrio,", "en el mapa."],
+    description: "PWA gastronómica para explorar locales, guardar favoritos y aportar datos del barrio. Mapa interactivo con MapLibre, 60 locales piloto en el Maule, catálogo de 346 comunas.",
+    focus: "Descubrimiento gastronómico\ny aportes colaborativos",
+    services: "PWA · MapLibre GL · Supabase\nCloudflare Workers · PostGIS",
+    tone: "orange",
+    kind: "Proyecto realizado",
+    image: { src: "/assets/projects/lapica.png", alt: "Mapa interactivo de LaPicá mostrando locales gastronómicos en Molina, Curicó y Talca con filtros y geolocalización", width: 1359, height: 937 },
   },
 ];
